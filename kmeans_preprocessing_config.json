@@ -1,0 +1,122 @@
+{
+  "feature_order": [
+    "recency_days",
+    "frequency_12m",
+    "monetary_12m",
+    "avg_debit_amount",
+    "large_transaction_frequency",
+    "active_transaction_months",
+    "salary_credit_frequency",
+    "essential_spending_ratio",
+    "discretionary_spending_ratio",
+    "investment_spending_ratio",
+    "age",
+    "dependents",
+    "monthly_income",
+    "credit_score",
+    "customer_tenure_months",
+    "net_disposable_income",
+    "savings_ratio",
+    "balance_income_ratio",
+    "debt_income_ratio",
+    "internet_banking_usage",
+    "app_logins_monthly",
+    "digital_transaction_ratio",
+    "emp_Business",
+    "emp_Retired",
+    "emp_Self-Employed",
+    "emp_Student",
+    "emp_Unemployed",
+    "product_ownership_count"
+  ],
+  "n_clusters": 8,
+  "random_state": 42,
+  "scaler": "RobustScaler",
+  "product_ownership_source_columns": [
+    "has_credit_card",
+    "has_personal_loan",
+    "has_home_loan",
+    "has_fd",
+    "has_insurance",
+    "has_investment"
+  ],
+  "product_ownership_binarization_rule": "1 if source value > 0 else 0, then summed",
+  "excluded_columns": {
+    "r_score, f_score, m_score": "Quintile re-binning of recency_days/frequency_12m/monetary_12m (corr 0.86-0.96 with the raw columns already included) - redundant.",
+    "avg_transaction_amount": "corr 0.95 with monetary_12m - near-duplicate.",
+    "avg_credit_amount": "corr 0.95 with monetary_12m and 0.95 with monthly_income.",
+    "debit_transaction_count": "corr 0.99 with frequency_12m - exact duplicate.",
+    "credit_transaction_count": "corr 0.70-0.85 with monetary_12m/large_transaction_frequency/salary_credit_frequency.",
+    "monthly_transaction_count, monthly_transaction_value": "Exact duplicates of frequency_12m / monetary_12m (corr 1.0, simply /12).",
+    "transaction_consistency": "corr 1.0 with active_transaction_months - exact duplicate.",
+    "salary_credit_consistency": "corr 1.0 with salary_credit_frequency - exact duplicate.",
+    "days_since_last_salary_credit": "corr -1.0 with salary_credit_frequency - exact duplicate.",
+    "online_spending_ratio": "corr 0.90 with discretionary_spending_ratio and 0.77 with digital_transaction_ratio - redundant with both.",
+    "emi_ratio": "corr 0.84 with debt_income_ratio - redundant debt-burden measure.",
+    "branch_visits": "corr -0.94 with digital_transaction_ratio - redundant (mirror signal).",
+    "mobile_banking_usage": "corr 0.92 with app_logins_monthly - redundant engagement counter.",
+    "occupation": "Raw categorical string; already represented via the emp_* one-hot columns.",
+    "emp_Salaried": "corr 1.0 with salary_credit_frequency - exact duplicate, dropped to avoid double-counting.",
+    "city": "High-cardinality (15 levels) location field with no behavioral ordering. Encoding it directly would let geography dominate a Euclidean distance metric that is meant to reflect financial behavior. Retained only for cluster PROFILING/reporting, not clustering.",
+    "has_credit_card, has_personal_loan, has_home_loan, has_fd, has_insurance, has_investment": "Recovered to 0/1 and collapsed into a single product_ownership_count feature so no single product flag can dominate the clustering (brief step 6). Individual flags remain available for profiling.",
+    "term_deposit_subscribed": "LEAKAGE RISK: this looks like a campaign-response / future-product-adoption label, i.e. exactly the target the downstream propensity model is meant to predict. Excluded from segmentation entirely (brief step 13) and left untouched for the propensity-modeling stage.",
+    "marketing_consent": "Explicitly excluded per instructions - a compliance/consent flag, not a behavioral segmentation driver, with no stated business reason to use it here.",
+    "customer_id": "Identifier, not a feature."
+  },
+  "k_search_results": [
+    {
+      "k": 2,
+      "inertia": 803686.5213099195,
+      "silhouette": 0.26454889228354833,
+      "smallest_cluster_share": 0.2192
+    },
+    {
+      "k": 3,
+      "inertia": 721281.9407823213,
+      "silhouette": 0.1751232251185134,
+      "smallest_cluster_share": 0.1885
+    },
+    {
+      "k": 4,
+      "inertia": 654538.5356258807,
+      "silhouette": 0.20186198536638814,
+      "smallest_cluster_share": 0.0865
+    },
+    {
+      "k": 5,
+      "inertia": 602450.8732025267,
+      "silhouette": 0.1867502233610372,
+      "smallest_cluster_share": 0.0865
+    },
+    {
+      "k": 6,
+      "inertia": 548619.282292005,
+      "silhouette": 0.21045739354008514,
+      "smallest_cluster_share": 0.0492
+    },
+    {
+      "k": 7,
+      "inertia": 502402.78741858265,
+      "silhouette": 0.22911177834771165,
+      "smallest_cluster_share": 0.0492
+    },
+    {
+      "k": 8,
+      "inertia": 465470.60929045343,
+      "silhouette": 0.23714896079979725,
+      "smallest_cluster_share": 0.0492
+    },
+    {
+      "k": 9,
+      "inertia": 445305.6773040236,
+      "silhouette": 0.19155900181433203,
+      "smallest_cluster_share": 0.0492
+    },
+    {
+      "k": 10,
+      "inertia": 427842.16240704525,
+      "silhouette": 0.18926101210261773,
+      "smallest_cluster_share": 0.0492
+    }
+  ]
+}

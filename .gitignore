@@ -1,0 +1,3 @@
+ML-Model/ML/data/intermediate/propensity_training_table.csv
+ML-Model/**/__pycache__/
+ML-Model/**/*.pyc

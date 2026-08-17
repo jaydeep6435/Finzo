@@ -11,6 +11,110 @@ base_dir = r"d:\Cognizant-NPN\ML-Model"
 sys.path.append(base_dir)
 
 from ML.recommendation.recommendation_engine import BankingRecommendationEngine
+from ML.channel.channel_engine import ChannelEngine
+
+
+PRODUCT_RECOMMENDATION_COLUMNS = [
+    'customer_id', 'recommendation_rank', 'product_id', 'product_name',
+    'calibrated_probability', 'threshold', 'model_used', 'cluster_id',
+    'eligibility_status', 'already_owned', 'recommendation_reason'
+]
+
+
+def validate_product_recommendation_regression(baseline, regenerated):
+    """Assert channel integration has not changed a final product recommendation."""
+    missing = set(PRODUCT_RECOMMENDATION_COLUMNS) - set(baseline.columns) - set(regenerated.columns)
+    if missing:
+        raise ValueError(f'Missing product-recommendation columns for regression check: {sorted(missing)}')
+    def ordered(frame):
+        return frame[PRODUCT_RECOMMENDATION_COLUMNS].sort_values(
+            ['customer_id', 'recommendation_rank', 'product_id']
+        ).reset_index(drop=True)
+    old, new = ordered(baseline), ordered(regenerated)
+    try:
+        pd.testing.assert_frame_equal(old, new, check_dtype=False, check_exact=True)
+    except AssertionError as exc:
+        raise RuntimeError(f'Step 9A product recommendation regression detected: {exc}') from exc
+    return {
+        'customer_count_unchanged': old['customer_id'].nunique() == new['customer_id'].nunique(),
+        'recommendation_count_unchanged': len(old) == len(new),
+        'product_distribution_unchanged': old['product_id'].value_counts().sort_index().equals(new['product_id'].value_counts().sort_index()),
+        'propensities_unchanged': old['calibrated_probability'].equals(new['calibrated_probability']),
+        'ranks_unchanged': old['recommendation_rank'].equals(new['recommendation_rank']),
+        'thresholds_unchanged': old['threshold'].equals(new['threshold']),
+        'eligibility_unchanged': old['eligibility_status'].equals(new['eligibility_status']),
+        'ownership_unchanged': old['already_owned'].equals(new['already_owned']),
+    }
+
+
+def enrich_json_recommendations(json_recommendations, enriched_recommendations):
+    """Attach Channel Engine decisions to each JSON recommendation without changing products."""
+    channel_columns = ['customer_id', 'product_id', 'recommended_channel', 'channel_selection_level',
+                       'channel_data_sufficient', 'sms_conversion_rate', 'email_conversion_rate']
+    decisions = {(str(row.customer_id), row.product_id): row
+                 for row in enriched_recommendations[channel_columns].itertuples(index=False)}
+    for customer_id, payload in json_recommendations.items():
+        for recommendation in payload['recommendations']:
+            decision = decisions.get((str(customer_id), recommendation['product_id']))
+            if decision is None:
+                raise RuntimeError(f'Missing Channel Engine decision for {(customer_id, recommendation["product_id"])}')
+            recommendation.update({
+                'recommended_channel': decision.recommended_channel,
+                'channel_selection_level': decision.channel_selection_level,
+                'channel_data_sufficient': bool(decision.channel_data_sufficient),
+                'sms_conversion_rate': round(float(decision.sms_conversion_rate), 6),
+                'email_conversion_rate': round(float(decision.email_conversion_rate), 6),
+            })
+    return json_recommendations
+
+
+def generate_channel_engine_report(enriched_recommendations, regression, channel_engine):
+    """Write an independent validation report for the downstream Channel Engine."""
+    report_path = os.path.join(base_dir, 'ML/reports/validation/channel_engine_report.md')
+    channel_counts = enriched_recommendations['recommended_channel'].value_counts().to_dict()
+    selection_counts = enriched_recommendations['channel_selection_level'].value_counts().to_dict()
+    invalid_channels = int((~enriched_recommendations['recommended_channel'].isin(channel_engine.allowed_channels)).sum())
+    missing_channels = int(enriched_recommendations['recommended_channel'].isna().sum())
+    tie_cases, deterministic = 0, True
+    for product_id, segment in enriched_recommendations[['product_id', 'cluster_id']].drop_duplicates().itertuples(index=False):
+        first = channel_engine.select_channel('validation', int(segment), product_id)
+        second = channel_engine.select_channel('validation', int(segment), product_id)
+        tie_cases += int(first['tie_case'])
+        deterministic = deterministic and first == second
+    status = 'PASS' if all([invalid_channels == 0, missing_channels == 0, deterministic,
+                            all(regression.values()), int(enriched_recommendations['channel_data_sufficient'].isna().sum()) == 0]) else 'FAIL'
+    lines = [
+        '# Channel Engine Validation Report', '',
+        '**Cogni NPN Project — downstream deterministic Channel Engine**', '',
+        '## CHANNEL ENGINE VALIDATION', '',
+        '- **Allowed channels**: SMS, Email',
+        f'- **Invalid channels returned**: {invalid_channels}',
+        f'- **Missing channel for a valid recommendation**: {missing_channels}',
+        f'- **App Push selections**: {int((enriched_recommendations["recommended_channel"] == "App Push").sum())}',
+        f'- **Call selections**: {int((enriched_recommendations["recommended_channel"] == "Call").sum())}',
+        f'- **WhatsApp selections**: {int((enriched_recommendations["recommended_channel"] == "WhatsApp").sum())}',
+        f'- **Customers/recommendations processed**: {enriched_recommendations["customer_id"].nunique():,} / {len(enriched_recommendations):,}',
+        f'- **SMS selections**: {channel_counts.get("SMS", 0):,}',
+        f'- **Email selections**: {channel_counts.get("Email", 0):,}',
+        f'- **Product+Segment selections**: {selection_counts.get("product_segment", 0):,}',
+        f'- **Product fallback selections**: {selection_counts.get("product", 0):,}',
+        f'- **Overall fallback selections**: {selection_counts.get("overall", 0):,}',
+        f'- **Default/insufficient-data selections**: {selection_counts.get("default", 0):,}',
+        f'- **Tie cases (unique product/segment decisions)**: {tie_cases:,}',
+        f'- **Deterministic selection**: {"YES" if deterministic else "NO"}',
+        '- **GenAI channel override possible**: NO — no GenAI component exists in this repository; future callers must use the Channel Engine result and its SMS/Email validator.', '',
+        '## Regression validation against Step 9A product recommendations',
+    ]
+    for name, passed in regression.items():
+        lines.append(f'- **{name.replace("_", " ").capitalize()}**: {"PASS" if passed else "FAIL"}')
+    lines += ['', f'## Overall status: {status}', '']
+    with open(report_path, 'w', encoding='utf-8') as handle:
+        handle.write('\n'.join(lines))
+    return {'sms_selections': int(channel_counts.get('SMS', 0)), 'email_selections': int(channel_counts.get('Email', 0)),
+            'product_segment_selections': int(selection_counts.get('product_segment', 0)),
+            'product_fallback_selections': int(selection_counts.get('product', 0)),
+            'overall_fallback_selections': int(selection_counts.get('overall', 0)),
+            'insufficient_data_cases': int(selection_counts.get('default', 0)), 'tie_cases': tie_cases, 'status': status}
 
 
 def compare_with_old_output(df_old, df_new, df_candidate_audit, trainable_products):
@@ -131,7 +235,7 @@ def generate_recommendation_report(summary, catalog_map, comparison, validation)
 
 
 def generate_all_recommendations():
-    print('=== STEP 9A BATCH RECOMMENDATION GENERATION & VALIDATION ===')
+    print('=== STEP 9A RECOMMENDATION GENERATION WITH DOWNSTREAM CHANNEL ENGINE ===')
     df_cust_full = pd.read_csv(os.path.join(base_dir, 'ML/data/input/customer_kmeans_full.csv'))
     df_cust_km = pd.read_csv(os.path.join(base_dir, 'ML/data/input/customer_kmeans_output.csv'))
     df_profile = pd.read_csv(os.path.join(base_dir, 'ML/data/intermediate/customer_eligibility_profile.csv'))
@@ -143,15 +247,21 @@ def generate_all_recommendations():
     scores = engine.score_all_customers(df_feat)
     df_recs, json_recs, summary, df_candidate_audit = engine.generate_recommendations(df_cust, scores)
     validation = validate_recommendations(df_recs, df_candidate_audit, engine)
-    comparison = compare_with_old_output(df_old_recs, df_recs, df_candidate_audit, engine.trainable_products)
+    regression = validate_product_recommendation_regression(df_old_recs, df_recs)
+    channel_engine = ChannelEngine(base_dir=base_dir)
+    df_recs = channel_engine.enrich_recommendations(df_recs)
+    json_recs = enrich_json_recommendations(json_recs, df_recs)
+    channel_validation = generate_channel_engine_report(df_recs, regression, channel_engine)
 
     df_recs.to_csv(csv_output_path, index=False)
     json_output_path = os.path.join(base_dir, 'ML/data/output/customer_recommendations.json')
     with open(json_output_path, 'w', encoding='utf-8') as f:
         json.dump(json_recs, f, indent=2)
-    generate_recommendation_report(summary, engine.catalog_map, comparison, validation)
-    print(json.dumps({'summary': summary, 'comparison': comparison, 'validation': validation}, indent=2))
-    return summary, comparison, validation
+    # Preserve the existing Step 9A product report; channel validation has its own report.
+    print(json.dumps({'summary': summary, 'validation': validation,
+                      'product_recommendation_regression': regression,
+                      'channel_validation': channel_validation}, indent=2))
+    return summary, validation, regression, channel_validation
 
 
 if __name__ == '__main__':

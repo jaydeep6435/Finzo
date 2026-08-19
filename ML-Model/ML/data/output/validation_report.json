@@ -1,0 +1,313 @@
+{
+  "datasets": {
+    "customer_kmeans_full.csv": {
+      "exists": true,
+      "actual_path": "d:\\Cognizant-NPN\\ML-Model\\ML\\data\\input\\customer_kmeans_full.csv",
+      "all_paths": [
+        "d:\\Cognizant-NPN\\ML-Model\\ML\\data\\input\\customer_kmeans_full.csv",
+        "D:\\Cognizant-NPN\\Datasets\\customer_kmeans_full.csv"
+      ],
+      "rows": 50000,
+      "columns": 55,
+      "file_size_bytes": 48393411,
+      "memory_usage_mb": 29.29,
+      "duplicate_rows": 0,
+      "null_count": 0,
+      "null_columns_count": 0
+    },
+    "customer_kmeans_output.csv": {
+      "exists": true,
+      "actual_path": "d:\\Cognizant-NPN\\ML-Model\\ML\\data\\input\\customer_kmeans_output.csv",
+      "all_paths": [
+        "d:\\Cognizant-NPN\\ML-Model\\ML\\data\\input\\customer_kmeans_output.csv",
+        "D:\\Cognizant-NPN\\Datasets\\customer_kmeans_output.csv",
+        "D:\\Cognizant-NPN\\K-Means Data\\customer_kmeans_output.csv"
+      ],
+      "rows": 50000,
+      "columns": 59,
+      "file_size_bytes": 51392796,
+      "memory_usage_mb": 34.02,
+      "duplicate_rows": 0,
+      "null_count": 0,
+      "null_columns_count": 0
+    },
+    "campaign_history_training_ready.csv": {
+      "exists": true,
+      "actual_path": "d:\\Cognizant-NPN\\ML-Model\\ML\\data\\input\\campaign_history_training_ready.csv",
+      "all_paths": [
+        "d:\\Cognizant-NPN\\ML-Model\\ML\\data\\input\\campaign_history_training_ready.csv",
+        "D:\\Cognizant-NPN\\Datasets\\campaign_history_training_ready.csv"
+      ],
+      "rows": 143725,
+      "columns": 44,
+      "file_size_bytes": 29910078,
+      "memory_usage_mb": 70.98,
+      "duplicate_rows": 0,
+      "null_count": 0,
+      "null_columns_count": 0
+    },
+    "banking_products_catalog.csv": {
+      "exists": true,
+      "actual_path": "d:\\Cognizant-NPN\\ML-Model\\ML\\data\\input\\banking_products_catalog.csv",
+      "all_paths": [
+        "d:\\Cognizant-NPN\\ML-Model\\ML\\data\\input\\banking_products_catalog.csv",
+        "D:\\Cognizant-NPN\\Datasets\\banking_products_catalog.csv"
+      ],
+      "rows": 16,
+      "columns": 20,
+      "file_size_bytes": 8628,
+      "memory_usage_mb": 0.02,
+      "duplicate_rows": 0,
+      "null_count": 0,
+      "null_columns_count": 0
+    }
+  },
+  "customer_id_validation": {
+    "customer_id_exists": true,
+    "total_rows": 50000,
+    "unique_customer_ids": 50000,
+    "duplicate_customer_ids": 0,
+    "missing_customer_ids": 0,
+    "is_unique": true
+  },
+  "kmeans_validation": {
+    "total_rows": 50000,
+    "columns": 59,
+    "unique_customer_ids": 50000,
+    "duplicate_customer_ids": 0,
+    "cluster_count": 8,
+    "cluster_distribution": {
+      "2": 18068,
+      "1": 6809,
+      "0": 6436,
+      "5": 4896,
+      "7": 4306,
+      "6": 4079,
+      "3": 2947,
+      "4": 2459
+    },
+    "cluster_names": {
+      "High Investment Spend": 18068,
+      "Low Tenure": 6809,
+      "Low Savings Behavior": 6436,
+      "High Income": 4896,
+      "Low Spend Value": 4306,
+      "Low Investment Spend": 4079,
+      "High Recency (higher=less recent)": 2947,
+      "Low Credit Score": 2459
+    },
+    "id_compatibility": {
+      "full_ids_count": 50000,
+      "kmeans_ids_count": 50000,
+      "present_in_both": 50000,
+      "only_in_full": 0,
+      "only_in_kmeans": 0,
+      "match_percentage": 100.0
+    }
+  },
+  "campaign_validation": {
+    "total_rows": 143725,
+    "unique_customers": 49480,
+    "avg_campaigns_per_customer": 2.9,
+    "max_campaigns_per_customer": 10,
+    "response_field": "converted",
+    "response_distribution": {
+      "0": 133554,
+      "1": 10171
+    },
+    "unique_products_in_campaigns": 10,
+    "product_ids_in_campaigns": [
+      "P001",
+      "P002",
+      "P003",
+      "P004",
+      "P005",
+      "P006",
+      "P007",
+      "P008",
+      "P009",
+      "P010"
+    ],
+    "product_response_breakdown": [
+      {
+        "product_id": "P001",
+        "count": 10530,
+        "sum": 692,
+        "mean": 0.06571699905033239
+      },
+      {
+        "product_id": "P002",
+        "count": 9143,
+        "sum": 683,
+        "mean": 0.07470195778190966
+      },
+      {
+        "product_id": "P003",
+        "count": 18830,
+        "sum": 1368,
+        "mean": 0.07265002655337228
+      },
+      {
+        "product_id": "P004",
+        "count": 18134,
+        "sum": 1307,
+        "mean": 0.07207455608249697
+      },
+      {
+        "product_id": "P005",
+        "count": 13532,
+        "sum": 907,
+        "mean": 0.06702630801064144
+      },
+      {
+        "product_id": "P006",
+        "count": 14124,
+        "sum": 897,
+        "mean": 0.0635089209855565
+      },
+      {
+        "product_id": "P007",
+        "count": 15998,
+        "sum": 1103,
+        "mean": 0.0689461182647831
+      },
+      {
+        "product_id": "P008",
+        "count": 14861,
+        "sum": 1104,
+        "mean": 0.07428840589462352
+      },
+      {
+        "product_id": "P009",
+        "count": 15012,
+        "sum": 1098,
+        "mean": 0.07314148681055156
+      },
+      {
+        "product_id": "P010",
+        "count": 13561,
+        "sum": 1012,
+        "mean": 0.07462576506157363
+      }
+    ],
+    "id_compatibility_with_customer_full": {
+      "unique_customer_full": 50000,
+      "unique_campaign_customers": 49480,
+      "matched_customers": 49480,
+      "campaign_only_customers": 0,
+      "customer_only_customers": 520,
+      "match_percentage_campaign_in_full": 100.0,
+      "match_percentage_full_in_campaign": 98.96
+    }
+  },
+  "product_catalog_validation": {
+    "total_products": 16,
+    "unique_product_ids": 16,
+    "unique_product_names": 16,
+    "duplicate_product_ids": 0,
+    "duplicate_product_names": 0,
+    "eligibility_fields": [
+      "min_age",
+      "max_age",
+      "min_income",
+      "min_credit_score",
+      "min_balance",
+      "minimum_investment",
+      "minimum_loan_amount",
+      "maximum_loan_amount"
+    ],
+    "inventory": [
+      {
+        "product_id": "P001",
+        "product_name": "Everyday Credit Card",
+        "category": "Credit Card"
+      },
+      {
+        "product_id": "P002",
+        "product_name": "Premium Rewards Credit Card",
+        "category": "Credit Card"
+      },
+      {
+        "product_id": "P003",
+        "product_name": "Quick Personal Loan",
+        "category": "Personal Loan"
+      },
+      {
+        "product_id": "P004",
+        "product_name": "Dream Home Loan",
+        "category": "Home Loan"
+      },
+      {
+        "product_id": "P005",
+        "product_name": "Secure Fixed Deposit",
+        "category": "Fixed Deposit"
+      },
+      {
+        "product_id": "P006",
+        "product_name": "Growth Mutual Fund Plan",
+        "category": "Investment"
+      },
+      {
+        "product_id": "P007",
+        "product_name": "Family Life Insurance",
+        "category": "Life Insurance"
+      },
+      {
+        "product_id": "P008",
+        "product_name": "Premium Savings Account",
+        "category": "Savings Account"
+      },
+      {
+        "product_id": "P009",
+        "product_name": "Digital-First Savings Account",
+        "category": "Savings Account"
+      },
+      {
+        "product_id": "P010",
+        "product_name": "Two-Wheeler / Auto Loan",
+        "category": "Vehicle Loan"
+      },
+      {
+        "product_id": "P011",
+        "product_name": "Recurring Deposit",
+        "category": "Deposit"
+      },
+      {
+        "product_id": "P012",
+        "product_name": "Education Loan",
+        "category": "Education Loan"
+      },
+      {
+        "product_id": "P013",
+        "product_name": "Gold Loan",
+        "category": "Secured Loan"
+      },
+      {
+        "product_id": "P014",
+        "product_name": "MSME / Business Loan",
+        "category": "Business Loan"
+      },
+      {
+        "product_id": "P015",
+        "product_name": "Health Insurance",
+        "category": "Health Insurance"
+      },
+      {
+        "product_id": "P016",
+        "product_name": "Travel / Lifestyle Credit Card",
+        "category": "Credit Card"
+      }
+    ]
+  },
+  "product_scope": {
+    "products_found_in_catalog": 16,
+    "products_found_in_campaign_history": 10,
+    "mvp_target": 10,
+    "scope_conflict": true,
+    "product_scope_status": "UNRESOLVED_REQUIRE_EXPLICIT_DECISION_BEFORE_STEP_3"
+  },
+  "warnings": [
+    "WARNING: The product catalog contains 16 products while the current MVP architecture specifies 10 products. Note that campaign history contains 10 products."
+  ],
+  "errors": []
+}

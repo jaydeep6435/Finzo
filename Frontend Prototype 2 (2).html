@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dataforge — Customer Intelligence Console</title>
+<style>
+  :root{
+    --teal-900:#025864;
+    --teal-700:#0a4a54;
+    --teal-500:#3d7d86;
+    --teal-300:#9dc0c4;
+    --teal-100:#dbe8ea;
+    --teal-050:#eef3f4;
+    --green-600:#00b86c;
+    --green-500:#00d47e;
+    --green-300:#7fe8b8;
+    --green-100:#d6f8e8;
+    --bg:#e6e9ec;
+    --card:#ffffff;
+    --ink:#0c2b30;
+    --ink-soft:#4c6367;
+    --ink-faint:#66797c;
+    --line:#e1e6e7;
+    --amber:#b4791f;
+    --amber-bg:#fbeed9;
+    --red:#a13d3d;
+    --red-bg:#f6e6e6;
+    --radius-hero:20px;
+    --radius-lg:14px;
+    --radius-md:11px;
+    --radius-sm:8px;
+    --shadow:0 1px 2px rgba(2,32,36,.04), 0 8px 24px -12px rgba(2,32,36,.14);
+    --ease:cubic-bezier(.4,0,.2,1);
+    --fs-caption:11px;
+    --fs-small:12px;
+    --fs-body:13px;
+    --fs-body-lg:14px;
+    --fs-title:13.5px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--green-300);color:var(--teal-900);}
+  a{color:inherit;}
+  button{font-family:inherit;}
+
+  /* ---------- App shell ---------- */
+  .shell{
+    display:grid;
+    grid-template-columns:232px 1fr;
+    min-height:100vh;
+  }
+
+  /* ---------- Sidebar ---------- */
+  .sidebar{
+    background:var(--teal-900);
+    color:#eaf3f3;
+    padding:22px 16px;
+    display:flex;
+    flex-direction:column;
+    gap:28px;
+    position:sticky;
+    top:0;
+    height:100vh;
+  }
+  .brand{display:flex;align-items:center;gap:10px;padding:0 6px;}
+  .brand-mark{
+    width:34px;height:34px;border-radius:9px;
+    background:linear-gradient(155deg,var(--green-500),var(--green-600));
+    display:grid;place-items:center;flex:none;
+  }
+  .brand-mark svg{width:19px;height:19px;}
+  .brand-name{font-size:15px;font-weight:700;letter-spacing:.1px;}
+  .brand-sub{font-size:10.5px;color:var(--teal-300);font-weight:500;letter-spacing:.4px;text-transform:uppercase;margin-top:1px;}
+
+  .nav{display:flex;flex-direction:column;gap:2px;}
+  .nav-label{font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:var(--teal-300);font-weight:700;padding:0 10px;margin:6px 0 4px;}
+  .nav-item{
+    display:flex;align-items:center;gap:11px;
+    padding:9px 10px;border-radius:9px;
+    font-size:13.5px;font-weight:500;color:#c9e0e0;
+    cursor:pointer;border:none;background:none;width:100%;text-align:left;
+    transition:background .15s ease, color .15s ease;
+  }
+  .nav-item svg{width:16px;height:16px;flex:none;opacity:.9;}
+  .nav-item.active{background:rgba(255,255,255,.1);color:#fff;font-weight:600;}
+  .nav-item.active svg{color:var(--green-500);opacity:1;}
+  .nav-item:not(.active):hover{background:rgba(255,255,255,.05);color:#fff;}
+  .nav-item:focus-visible{outline:2px solid var(--green-500);outline-offset:1px;}
+  .nav-badge{
+    margin-left:auto;font-size:10px;font-weight:700;background:var(--green-500);color:var(--teal-900);
+    border-radius:99px;padding:1px 7px;
+  }
+
+  .sidebar-foot{margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);}
+  .pipeline-note{font-size:10.5px;line-height:1.5;color:var(--teal-300);padding:0 6px;}
+  .pipeline-note b{color:#cfeee0;font-weight:600;}
+
+  /* ---------- Main ---------- */
+  .main{padding:22px 30px 60px;max-width:1440px;}
+  .view{display:none;}
+  .view.active{display:block;animation:fadeUp .3s ease both;}
+
+  .topbar{
+    display:flex;align-items:flex-end;justify-content:space-between;
+    gap:24px;flex-wrap:wrap;margin-bottom:22px;
+  }
+  .topbar h1{font-size:21px;font-weight:700;margin:0 0 3px;letter-spacing:-.2px;}
+  .topbar p{margin:0;font-size:13px;color:var(--ink-soft);}
+
+  .picker-row{display:flex;align-items:center;gap:10px;}
+  .select-wrap{position:relative;}
+  .select-wrap svg.chev{
+    position:absolute;right:12px;top:50%;transform:translateY(-50%);
+    width:13px;height:13px;pointer-events:none;color:var(--teal-500);
+  }
+  select#customerSelect{
+    appearance:none;-webkit-appearance:none;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:11px;
+    padding:11px 38px 11px 14px;
+    font-size:13.5px;font-weight:600;color:var(--teal-900);
+    min-width:250px;
+    box-shadow:var(--shadow);
+    cursor:pointer;
+    font-family:inherit;
+  }
+  select#customerSelect:focus-visible{outline:2px solid var(--green-500);outline-offset:2px;}
+
+  .btn-export{
+    display:flex;align-items:center;gap:7px;
+    background:var(--teal-900);color:#fff;border:none;
+    padding:11px 16px;border-radius:11px;font-size:13px;font-weight:600;
+    cursor:pointer;font-family:inherit;
+  }
+  .btn-export:hover{background:var(--teal-700);}
+  .btn-export:focus-visible{outline:2px solid var(--green-500);outline-offset:2px;}
+  .btn-export svg{width:14px;height:14px;}
+
+  /* ---------- Profile header ---------- */
+  .profile-card{
+    background:var(--teal-900);
+    border-radius:var(--radius-hero);
+    padding:22px 26px;
+    color:#fff;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:20px;flex-wrap:wrap;
+    margin-bottom:20px;
+    position:relative;
+    overflow:hidden;
+  }
+  .profile-card::after{
+    content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;
+    border-radius:50%;background:radial-gradient(circle,rgba(0,212,126,.18),transparent 70%);
+  }
+  .profile-left{display:flex;align-items:center;gap:16px;position:relative;z-index:1;}
+  .avatar{
+    width:52px;height:52px;border-radius:14px;
+    background:linear-gradient(155deg,var(--green-500),var(--green-600));
+    display:grid;place-items:center;font-weight:700;font-size:16px;color:var(--teal-900);
+    flex:none;
+  }
+  .profile-name{font-size:18px;font-weight:700;letter-spacing:-.1px;}
+  .profile-meta{font-size:12.5px;color:var(--teal-300);margin-top:2px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+  .profile-meta .dot{width:3px;height:3px;border-radius:50%;background:var(--teal-300);}
+  .segment-pill{
+    display:inline-flex;align-items:center;gap:6px;
+    background:rgba(0,212,126,.16);border:1px solid rgba(0,212,126,.4);
+    color:var(--green-300);font-size:11.5px;font-weight:600;
+    padding:5px 11px;border-radius:99px;margin-top:8px;
+  }
+  .segment-pill svg{width:11px;height:11px;}
+
+  .profile-stats{display:flex;gap:26px;position:relative;z-index:1;flex-wrap:wrap;}
+  .pstat{min-width:88px;}
+  .pstat-label{font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal-300);font-weight:600;}
+  .pstat-value{font-size:17px;font-weight:700;margin-top:3px;}
+
+  /* ---------- Grid ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns:minmax(0,0.92fr) minmax(0,1.08fr);
+    gap:20px;
+    align-items:start;
+  }
+  .col-history{display:flex;flex-direction:column;gap:16px;}
+  .col-ai{display:flex;flex-direction:column;gap:16px;position:sticky;top:22px;}
+
+  .card{
+    background:var(--card);
+    border-radius:var(--radius-lg);
+    border:1px solid var(--line);
+    box-shadow:var(--shadow);
+    padding:20px 22px;
+  }
+  .card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px;}
+  .card-title{display:flex;align-items:center;gap:9px;}
+  .card-title svg{width:16px;height:16px;color:var(--teal-500);}
+  .card-title h2{font-size:13.5px;font-weight:700;margin:0;letter-spacing:.1px;}
+  .card-sub{font-size:11px;color:var(--ink-faint);}
+
+  /* data rows */
+  .dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;}
+  .dl-item dt{font-size:10.5px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.4px;font-weight:600;margin:0 0 3px;}
+  .dl-item dd{font-size:14px;font-weight:600;margin:0;color:var(--ink);}
+
+  .bar-track{height:7px;border-radius:99px;background:var(--teal-050);overflow:hidden;margin-top:6px;}
+  .bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal-500),var(--green-500));transition:width .6s cubic-bezier(.4,0,.2,1);}
+
+  .split-bar{display:flex;height:10px;border-radius:99px;overflow:hidden;margin-top:8px;}
+  .split-bar span{height:100%;transition:width .6s cubic-bezier(.4,0,.2,1);}
+  .split-legend{display:flex;gap:14px;margin-top:9px;flex-wrap:wrap;}
+  .split-legend div{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink-soft);font-weight:500;}
+  .split-legend i{width:8px;height:8px;border-radius:2px;display:inline-block;}
+
+  .chip-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+  .chip{
+    display:flex;align-items:center;gap:8px;
+    border:1px solid var(--line);border-radius:10px;
+    padding:9px 11px;font-size:12.5px;font-weight:600;color:var(--ink-soft);
+  }
+  .chip.held{background:var(--green-100);border-color:#b7ecd3;color:#046b45;}
+  .chip .dot-ico{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--teal-050);color:var(--ink-faint);}
+  .chip.held .dot-ico{background:var(--green-500);color:#fff;}
+  .chip .dot-ico svg{width:9px;height:9px;}
+
+  .rel-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);}
+  .rel-row:last-child{border-bottom:none;padding-bottom:0;}
+  .rel-row:first-child{padding-top:0;}
+  .rel-label{font-size:12.5px;color:var(--ink-soft);font-weight:500;}
+  .rel-value{font-size:12.5px;font-weight:700;}
+  .usage-tag{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:99px;}
+  .usage-High{background:var(--green-100);color:#046b45;}
+  .usage-Medium{background:var(--amber-bg);color:var(--amber);}
+  .usage-Low{background:var(--red-bg);color:var(--red);}
+
+  .campaign-strip{display:flex;gap:8px;margin-top:2px;}
+  .camp-dot{flex:1;height:6px;border-radius:99px;background:var(--teal-050);}
+  .camp-dot.responded{background:var(--green-500);}
+  .last-resp{
+    margin-top:12px;font-size:12px;background:var(--teal-050);border-radius:10px;padding:10px 12px;color:var(--ink-soft);
+  }
+  .last-resp b{color:var(--ink);}
+
+  /* ---------- AI column ---------- */
+  .trail{
+    display:flex;align-items:center;gap:0;background:var(--teal-900);border-radius:var(--radius-md);
+    padding:13px 16px;color:#fff;
+  }
+  .trail-step{display:flex;align-items:center;gap:7px;font-size:10.5px;font-weight:600;color:var(--teal-300);white-space:nowrap;}
+  .trail-step.final{color:#fff;}
+  .trail-step .tdot{width:6px;height:6px;border-radius:50%;background:var(--teal-500);flex:none;}
+  .trail-step.final .tdot{background:var(--green-500);box-shadow:0 0 0 3px rgba(0,212,126,.25);}
+  .trail-arrow{flex:1;height:1px;background:rgba(255,255,255,.16);margin:0 9px;min-width:10px;}
+
+  .ai-card{border:1px solid var(--teal-100);}
+  .rec-top{display:flex;gap:18px;align-items:center;}
+  .ring-wrap{position:relative;width:78px;height:78px;flex:none;}
+  .ring-wrap svg{transform:rotate(-90deg);width:78px;height:78px;}
+  .ring-track{fill:none;stroke:var(--teal-050);stroke-width:8;}
+  .ring-fill{fill:none;stroke:url(#ringGrad);stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.4,0,.2,1);}
+  .ring-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .ring-label b{font-size:16px;color:var(--teal-900);}
+  .ring-label span{font-size:8.5px;color:var(--ink-faint);text-transform:uppercase;font-weight:700;letter-spacing:.3px;}
+
+  .rec-name{font-size:16.5px;font-weight:700;letter-spacing:-.1px;}
+  .rec-cat{font-size:11.5px;color:var(--ink-faint);font-weight:600;text-transform:uppercase;letter-spacing:.4px;margin-top:2px;}
+  .elig-badge{
+    display:inline-flex;align-items:center;gap:5px;margin-top:8px;
+    background:var(--green-100);color:#046b45;font-size:11px;font-weight:700;
+    padding:4px 10px;border-radius:99px;
+  }
+  .elig-badge svg{width:10px;height:10px;}
+
+  .reason-block{margin-top:16px;background:var(--teal-050);border-radius:12px;padding:14px 16px;border-left:3px solid var(--green-500);}
+  .reason-block p{margin:0;font-size:13px;line-height:1.55;color:var(--ink);}
+  .reason-eyebrow{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--green-600);display:flex;align-items:center;gap:6px;margin-bottom:7px;}
+  .reason-eyebrow svg{width:12px;height:12px;}
+
+  .factor-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;}
+  .factor-chip{
+    font-size:11px;font-weight:600;color:var(--teal-700);
+    background:var(--teal-100);padding:5px 10px;border-radius:99px;
+  }
+
+  .strategy-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px;}
+  .strategy-item dt{font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--ink-faint);font-weight:700;margin:0 0 5px;}
+  .strategy-item dd{font-size:12.5px;margin:0;color:var(--ink);line-height:1.5;font-weight:500;}
+  .channel-row{display:flex;align-items:center;gap:9px;margin-bottom:14px;}
+  .channel-ico{width:30px;height:30px;border-radius:9px;background:var(--teal-900);display:grid;place-items:center;flex:none;}
+  .channel-ico svg{width:15px;height:15px;color:var(--green-500);}
+  .channel-name{font-size:13.5px;font-weight:700;}
+  .channel-reason{font-size:11.5px;color:var(--ink-faint);margin-top:1px;}
+
+  /* message preview */
+  .msg-frame{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:4px;}
+  .msg-chrome{background:var(--teal-050);padding:8px 14px;display:flex;align-items:center;gap:6px;}
+  .msg-chrome i{width:8px;height:8px;border-radius:50%;background:var(--teal-300);}
+  .msg-chrome span{font-size:10.5px;color:var(--ink-faint);font-weight:600;margin-left:6px;}
+  .msg-body{padding:16px 18px;background:#fff;}
+  .msg-subject{font-size:13px;font-weight:700;margin-bottom:8px;padding-bottom:10px;border-bottom:1px solid var(--line);}
+  .msg-text{font-size:12.5px;line-height:1.65;color:var(--ink-soft);white-space:pre-line;}
+  .msg-cta{
+    display:inline-flex;align-items:center;gap:7px;margin-top:14px;
+    background:var(--green-500);color:var(--teal-900);font-weight:700;font-size:12.5px;
+    padding:10px 16px;border-radius:9px;
+  }
+  .msg-cta svg{width:12px;height:12px;}
+  .msg-call-badge{
+    display:flex;align-items:center;gap:8px;background:var(--teal-050);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:11.5px;color:var(--teal-700);font-weight:600;
+  }
+
+  .offer-strip{
+    margin-top:14px;display:flex;align-items:center;gap:10px;
+    background:linear-gradient(90deg, rgba(0,212,126,.1), rgba(0,212,126,.02));
+    border:1px dashed var(--green-500);border-radius:11px;padding:11px 14px;
+  }
+  .offer-strip svg{width:15px;height:15px;color:var(--green-600);flex:none;}
+  .offer-strip span{font-size:12px;font-weight:600;color:var(--teal-900);}
+
+  /* ---------- Shared view header ---------- */
+  .view-head{margin-bottom:22px;}
+  .view-head h1{font-size:21px;font-weight:700;margin:0 0 3px;letter-spacing:-.2px;}
+  .view-head p{margin:0;font-size:13px;color:var(--ink-soft);max-width:640px;}
+  .view-note{font-size:11px;color:var(--ink-faint);font-style:italic;margin-top:6px;}
+
+  /* stat row */
+  .stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px;}
+  .stat-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-md);padding:16px 18px;box-shadow:var(--shadow);}
+  .stat-card .slabel{font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--ink-faint);font-weight:700;}
+  .stat-card .sval{font-size:20px;font-weight:700;margin-top:5px;}
+  .stat-card .strend{font-size:11px;color:var(--green-600);font-weight:600;margin-top:3px;}
+
+  /* datasets view */
+  .schema-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px;}
+  .schema-card .field-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;}
+  .field-chip{font-size:11px;font-family:"SF Mono",Menlo,Consolas,monospace;background:var(--teal-050);color:var(--teal-700);padding:4px 9px;border-radius:6px;font-weight:600;}
+  .field-chip.target{background:var(--green-100);color:#046b45;}
+
+  .table-card{overflow-x:auto;}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:640px;}
+  table th{
+    text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--ink-faint);
+    font-weight:700;padding:0 12px 10px;border-bottom:1px solid var(--line);white-space:nowrap;
+  }
+  table td{padding:12px 12px;border-bottom:1px solid var(--line);white-space:nowrap;font-weight:500;}
+  table tr:last-child td{border-bottom:none;}
+  table tr.clickable{cursor:pointer;transition:background .12s var(--ease);}
+  table tr.clickable:hover{background:var(--teal-050);}
+  table tr.clickable:focus-visible{outline:2px solid var(--green-500);outline-offset:-2px;background:var(--teal-050);}
+  .cell-cust{display:flex;align-items:center;gap:9px;}
+  .cell-avatar{width:28px;height:28px;border-radius:8px;background:var(--teal-900);color:var(--green-500);display:grid;place-items:center;font-size:10.5px;font-weight:700;flex:none;}
+  .cell-name{font-weight:700;color:var(--ink);}
+  .cell-sub{font-size:10.5px;color:var(--ink-faint);font-weight:500;}
+
+  /* pipeline stepper (models view) */
+  .stepper{display:flex;flex-direction:column;}
+  .step{display:flex;gap:14px;}
+  .step-rail{display:flex;flex-direction:column;align-items:center;}
+  .step-dot{width:11px;height:11px;border-radius:50%;background:var(--teal-500);flex:none;margin-top:3px;}
+  .step-dot.emph{background:var(--green-500);box-shadow:0 0 0 4px var(--green-100);}
+  .step-line{width:2px;flex:1;background:var(--line);margin:2px 0;min-height:18px;}
+  .step-body{padding-bottom:20px;}
+  .step-body:last-child{padding-bottom:0;}
+  .step-title{font-size:13px;font-weight:700;}
+  .step-desc{font-size:11.5px;color:var(--ink-faint);margin-top:2px;max-width:420px;}
+
+  .model-table td.best{color:#046b45;font-weight:700;}
+  .badge-prod{font-size:10px;font-weight:700;background:var(--teal-900);color:#fff;padding:3px 9px;border-radius:99px;}
+
+  .segment-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+  .segment-card{border-left:4px solid var(--green-500);}
+  .segment-card .sc-top{display:flex;justify-content:space-between;align-items:flex-start;}
+  .segment-card h3{font-size:14px;margin:0 0 4px;font-weight:700;}
+  .segment-card .sc-count{font-size:20px;font-weight:700;color:var(--teal-900);}
+  .segment-card .sc-count span{font-size:11px;color:var(--ink-faint);font-weight:600;margin-left:4px;}
+  .segment-card .sc-desc{font-size:12px;color:var(--ink-soft);margin-top:8px;line-height:1.5;}
+  .segment-card .sc-top-product{margin-top:10px;font-size:11px;color:var(--teal-700);font-weight:700;}
+
+  /* campaigns view */
+  .status-badge{font-size:10.5px;font-weight:700;padding:4px 10px;border-radius:99px;display:inline-block;}
+  .status-Generated{background:var(--teal-100);color:var(--teal-700);}
+  .status-Sent{background:var(--green-100);color:#046b45;}
+  .status-Pending{background:var(--amber-bg);color:var(--amber);}
+
+  .stack-chip-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .stack-chip{display:flex;align-items:center;gap:7px;background:var(--teal-050);border-radius:9px;padding:8px 12px;font-size:11.5px;font-weight:600;color:var(--teal-700);}
+  .stack-chip svg{width:13px;height:13px;color:var(--teal-500);}
+
+  /* review queue */
+  .queue-row{
+    display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);flex-wrap:wrap;
+  }
+  .queue-row:last-child{border-bottom:none;padding-bottom:0;}
+  .queue-row:first-child{padding-top:0;}
+  .queue-main{flex:1;min-width:220px;display:flex;align-items:center;gap:12px;}
+  .queue-score{
+    width:44px;height:44px;border-radius:50%;background:var(--teal-050);display:grid;place-items:center;
+    font-size:11.5px;font-weight:700;color:var(--teal-900);flex:none;border:2px solid var(--green-500);
+  }
+  .queue-product{font-size:12.5px;color:var(--ink-soft);margin-top:2px;}
+  .queue-actions{display:flex;gap:8px;align-items:center;}
+  .qbtn{
+    border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 14px;font-size:12px;font-weight:700;
+    cursor:pointer;display:flex;align-items:center;gap:6px;color:var(--ink-soft);
+  }
+  .qbtn:focus-visible{outline:2px solid var(--green-500);outline-offset:2px;}
+  .qbtn.approve:hover{background:var(--green-100);border-color:#b7ecd3;color:#046b45;}
+  .qbtn.reject:hover{background:var(--red-bg);border-color:#e6bcbc;color:var(--red);}
+  .qbtn svg{width:12px;height:12px;}
+  .decision-badge{font-size:11px;font-weight:700;padding:7px 14px;border-radius:9px;display:flex;align-items:center;gap:6px;}
+  .decision-badge.approved{background:var(--green-100);color:#046b45;}
+  .decision-badge.rejected{background:var(--red-bg);color:var(--red);}
+  .decision-badge svg{width:12px;height:12px;}
+
+  footer.foot{margin-top:26px;font-size:11px;color:var(--ink-faint);text-align:center;}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+  .fade-in{animation:fadeUp .35s ease both;}
+
+  @media (prefers-reduced-motion:reduce){
+    .fade-in,.view.active{animation:none;}
+    .bar-fill,.ring-fill,.split-bar span{transition:none;}
+  }
+
+  @media (max-width:1080px){
+    .grid{grid-template-columns:1fr;}
+    .col-ai{position:static;}
+    .schema-grid{grid-template-columns:1fr 1fr;}
+    .segment-grid{grid-template-columns:1fr;}
+    .stat-row{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:760px){
+    .shell{grid-template-columns:1fr;}
+    .sidebar{position:static;height:auto;flex-direction:row;align-items:center;padding:14px 16px;overflow-x:auto;}
+    .nav,.sidebar-foot{display:none;}
+    .main{padding:18px 16px 40px;}
+    .dl,.chip-grid,.strategy-grid,.schema-grid{grid-template-columns:1fr;}
+    .profile-stats{gap:16px;}
+    .stat-row{grid-template-columns:1fr 1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="6" cy="6" r="2.4" fill="#025864"/><circle cx="18" cy="6" r="2.4" fill="#025864"/><circle cx="12" cy="18" r="2.4" fill="#025864"/><path d="M7.6 7.2L10.6 16M16.4 7.2L13.4 16M8.4 6H15.6" stroke="#025864" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">Dataforge</div>
+        <div class="brand-sub">Customer Intelligence</div>
+      </div>
+    </div>
+
+    <nav class="nav" id="mainNav">
+      <div class="nav-label">Workspace</div>
+      <button class="nav-item active" data-view="customer360" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        Customer 360
+      </button>
+      <button class="nav-item" data-view="datasets" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5a2 2 0 012-2h9l5 5v11a2 2 0 01-2 2H6a2 2 0 01-2-2z"/><path d="M13 3v5h5"/></svg>
+        Datasets
+      </button>
+      <button class="nav-item" data-view="models" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>
+        Propensity Models
+      </button>
+      <button class="nav-item" data-view="campaigns" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.4 6.8L21 11l-6.6 2.2L12 20l-2.4-6.8L3 11l6.6-2.2z"/></svg>
+        GenAI Campaigns
+      </button>
+      <button class="nav-item" data-view="review" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        Review Queue
+        <span class="nav-badge" id="queueBadge">2</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="pipeline-note"><b>Pipeline:</b> Extended&nbsp;RFM → K‑Means → XGBoost/CatBoost/RF → SHAP → RAG (Groq&nbsp;·&nbsp;Llama&nbsp;3.x) → GenAI</div>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main class="main">
+
+    <!-- ============ VIEW: CUSTOMER 360 ============ -->
+    <div class="view active" id="view-customer360">
+      <div class="topbar">
+        <div>
+          <h1>Customer 360</h1>
+          <p>Select a customer to pull their profile and the latest generated recommendation.</p>
+        </div>
+        <div class="picker-row">
+          <div class="select-wrap">
+            <select id="customerSelect" aria-label="Select customer ID"></select>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <button class="btn-export" id="exportBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
+            Export brief
+          </button>
+        </div>
+      </div>
+
+      <div class="profile-card fade-in" id="profileCard"></div>
+
+      <div class="grid">
+        <section class="col-history" id="colHistory" aria-label="Client history"></section>
+        <section class="col-ai" id="colAI" aria-label="GenAI recommendation"></section>
+      </div>
+    </div>
+
+    <!-- ============ VIEW: DATASETS ============ -->
+    <div class="view" id="view-datasets">
+      <div class="view-head">
+        <h1>Datasets</h1>
+        <p>The feature dictionary that feeds the propensity models — 7 sections, 34 fields, plus the 5 ML training targets.</p>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-card"><div class="slabel">Feature sections</div><div class="sval">7</div></div>
+        <div class="stat-card"><div class="slabel">Total fields</div><div class="sval">34</div></div>
+        <div class="stat-card"><div class="slabel">ML targets</div><div class="sval">5</div></div>
+        <div class="stat-card"><div class="slabel">Customers loaded</div><div class="sval">3</div></div>
+      </div>
+
+      <div class="schema-grid" id="schemaGrid"></div>
+
+      <div class="card table-card fade-in">
+        <div class="card-head">
+          <div class="card-title"><h2>Sample rows</h2></div>
+          <span class="card-sub">customer_id · demographics · financial profile</span>
+        </div>
+        <table id="sampleTable"></table>
+      </div>
+      <div class="view-note">Illustrative data — wire this view to your live table (e.g. via a data connector) to replace the sample rows.</div>
+    </div>
+
+    <!-- ============ VIEW: PROPENSITY MODELS ============ -->
+    <div class="view" id="view-models">
+      <div class="view-head">
+        <h1>Propensity Models</h1>
+        <p>Extended RFM + banking behavioural features, segmented with K-Means, then scored by an ensemble of gradient-boosted models.</p>
+      </div>
+
+      <div class="grid" style="grid-template-columns:1fr 1.15fr;">
+        <div class="card fade-in">
+          <div class="card-head"><div class="card-title"><h2>Modelling pipeline</h2></div></div>
+          <div class="stepper" id="pipelineStepper"></div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="card fade-in">
+            <div class="card-head">
+              <div class="card-title"><h2>Model comparison</h2></div>
+              <span class="card-sub">Product propensity — validation set</span>
+            </div>
+            <div style="overflow-x:auto;">
+              <table class="model-table" id="modelTable"></table>
+            </div>
+          </div>
+
+          <div class="card fade-in">
+            <div class="card-head"><div class="card-title"><h2>Customer segments</h2></div></div>
+            <div class="segment-grid" id="segmentGrid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ VIEW: GENAI CAMPAIGNS ============ -->
+    <div class="view" id="view-campaigns">
+      <div class="view-head">
+        <h1>GenAI Campaigns</h1>
+        <p>Every generated recommendation, its channel, and where it stands — click a row to open that customer's full profile.</p>
+      </div>
+
+      <div class="card table-card fade-in" style="margin-bottom:16px;">
+        <div class="card-head">
+          <div class="card-title"><h2>Generated this cycle</h2></div>
+          <span class="card-sub">3 of 3 customers</span>
+        </div>
+        <table id="campaignTable"></table>
+      </div>
+
+      <div class="card fade-in">
+        <div class="card-head">
+          <div class="card-title"><h2>RAG &amp; generation stack</h2></div>
+          <span class="card-sub">Source: banking_products_catalog.csv</span>
+        </div>
+        <div class="stack-chip-row" id="stackChips"></div>
+      </div>
+    </div>
+
+    <!-- ============ VIEW: REVIEW QUEUE ============ -->
+    <div class="view" id="view-review">
+      <div class="view-head">
+        <h1>Review Queue</h1>
+        <p>The final step of the pipeline — an employee signs off on each generated recommendation before it goes out.</p>
+      </div>
+
+      <div class="card fade-in" id="reviewCard"></div>
+    </div>
+
+    <footer class="foot">Dataforge Console · Prototype view over the Extended‑RFM → Propensity → GenAI pipeline · Figures are illustrative</footer>
+  </main>
+</div>
+
+<!-- shared ring gradient -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#025864"/>
+      <stop offset="100%" stop-color="#00d47e"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<script>
+/* ============================================================
+   DATA — shaped after the Dataforge schema:
+   demographics / financial profile / banking behaviour /
+   existing products / customer relationship / marketing behaviour
+   + GenAI output (matches the documented JSON contract)
+   ============================================================ */
+const ICONS = {
+  mail: '<path d="M4 5h16a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1z"/><path d="M3 6l9 7 9-7"/>',
+  sms: '<path d="M21 15a2 2 0 01-2 2H8l-5 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>',
+  call: '<path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .3 2 .6 2.9a2 2 0 01-.4 2.1L8 10a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.9.5 2.9.6a2 2 0 011.7 2z"/>',
+  chart:'<path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/>',
+  layers:'<path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/>',
+  cube:'<path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/>',
+  db:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>'
+};
+function iconSvg(name, cls=""){ return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">${ICONS[name]}</svg>`; }
+function checkSvg(){ return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg>`; }
+function xSvg(){ return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 6l12 12M18 6L6 18"/></svg>`; }
+function sparkSvg(){ return `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>`; }
+function arrowSvg(){ return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`; }
+const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
+const pct = n => Math.round(n*100) + "%";
+
+const customers = [
+  {
+    id:"C1001", name:"Karan Mehta", initials:"KM",
+    segment:"High-income, digitally active professional",
+    demographics:{age:32, gender:"Male", city:"Bangalore", occupation:"Software Engineer", marital_status:"Single", dependents:0},
+    financial:{monthly_income:85000, account_balance:275000, monthly_expenses:38000, savings_amount:150000, credit_score:780},
+    banking:{monthly_transactions:45, avg_transaction_amount:3200, upi:60, online:30, cash:10, digital_usage_score:0.90},
+    products:{has_savings_account:true, has_credit_card:false, has_personal_loan:false, has_home_loan:false, has_fd:true, has_insurance:true, has_investment:false},
+    relationship:{customer_tenure:"4 years", branch_visits:1, mobile_banking_usage:"High", internet_banking_usage:"Medium"},
+    marketing:{previous_campaigns:3, campaign_responses:1, last_campaign_response:"Responded — Insurance offer", preferred_channel:"Email"},
+    genai:{
+      score:0.87,
+      factors:["Digital usage score 0.90","Income ₹85,000 > ₹75,000 threshold","No credit card held","High UPI/online transaction share"],
+      target_reason:"The customer is a 32-year-old Software Engineer in Bangalore with a high digital usage score of 0.90, a strong savings account balance of ₹2,75,000, and an income of ₹85,000, which exceeds the minimum eligibility requirement of ₹75,000. They currently do not hold a credit card with us, representing a prime cross-sell opportunity.",
+      product:{name:"Premium Credit Card", category:"Credit Card", eligibility:"Eligible", reason:"Matches the customer's high digital engagement and premium income profile, offering highly relevant benefits like 5% cashback on online transactions and instant digital activation."},
+      channel:{name:"Email", icon:"mail", reason:"Email is the customer's preferred channel and allows for a detailed, professional, and friendly presentation of the card's premium benefits and rewards structure."},
+      strategy:{angle:"Elevate your digital spending with premium rewards and zero first-year fees.", key_message:"Unlock exclusive benefits like 5% cashback on online transactions and complimentary airport lounge access with our Premium Credit Card, tailored for your lifestyle.", offer:"Zero annual fee for the first year and 5X reward points on your first transaction."},
+      message:{
+        channel:"Email",
+        subject:"Exclusive Offer: Upgrade to the Premium Credit Card with Zero Annual Fee",
+        body:"Hello,\n\nAs a valued savings account holder, we want to help you get more value out of your daily digital transactions. Based on your profile, our Premium Credit Card could be an excellent fit for your lifestyle.\n\nHere are some of the key benefits you can enjoy:\n— 5% cashback on online transactions\n— Complimentary airport lounge access\n— Zero annual fee for the first year\n— Instant digital card activation\n— Credit limits up to ₹10 lakhs\n\nAdditionally, you will receive 5X reward points on your first transaction. Applying is quick and convenient.",
+        cta:"Apply Now for Instant Approval"
+      },
+      status:"Sent"
+    }
+  },
+  {
+    id:"C1002", name:"Ananya Sharma", initials:"AS",
+    segment:"Cash-flow constrained small business owner",
+    demographics:{age:41, gender:"Female", city:"Pune", occupation:"Small Business Owner", marital_status:"Married", dependents:2},
+    financial:{monthly_income:62000, account_balance:45000, monthly_expenses:48000, savings_amount:20000, credit_score:690},
+    banking:{monthly_transactions:68, avg_transaction_amount:2100, upi:45, online:20, cash:35, digital_usage_score:0.55},
+    products:{has_savings_account:true, has_credit_card:true, has_personal_loan:false, has_home_loan:false, has_fd:false, has_insurance:false, has_investment:false},
+    relationship:{customer_tenure:"7 years", branch_visits:4, mobile_banking_usage:"Medium", internet_banking_usage:"Low"},
+    marketing:{previous_campaigns:5, campaign_responses:2, last_campaign_response:"No response — Fixed deposit offer", preferred_channel:"SMS"},
+    genai:{
+      score:0.74,
+      factors:["Monthly expenses exceed income by ₹6,000","7-year relationship, no loan product held","Existing credit card shows repayment history","Business-owner segment"],
+      target_reason:"The customer is a 41-year-old small business owner in Pune whose monthly expenses (₹48,000) are running close to her income (₹62,000), with only ₹45,000 in account balance. She has held a credit card with us for years with a healthy repayment pattern but has never taken a loan product — a working-capital personal loan is a natural next step for her business.",
+      product:{name:"Business Boost Personal Loan", category:"Personal Loan", eligibility:"Eligible", reason:"Matches her need for short-term working capital, with a repayment structure suited to variable small-business cash flow and a fast digital disbursal that fits her medium digital usage."},
+      channel:{name:"SMS", icon:"sms", reason:"SMS is her preferred channel and best suited to a short, urgent, action-oriented nudge rather than a long-form pitch."},
+      strategy:{angle:"Keep your business moving — funds in your account within 24 hours.", key_message:"A flexible personal loan sized for small-business owners, with same-day approval and no collateral required.", offer:"Flat 10.5% interest and zero processing fee this month."},
+      message:{
+        channel:"SMS",
+        body:"Ananya, based on your account history you're pre-approved for a Business Boost Personal Loan up to ₹3,00,000 at 10.5% flat interest. No collateral, funds in 24 hrs. Zero processing fee this month only.",
+        cta:"Check Pre-Approved Offer"
+      },
+      status:"Pending Review"
+    }
+  },
+  {
+    id:"C1003", name:"Rajesh Verma", initials:"RV",
+    segment:"High-balance, low-digital legacy saver",
+    demographics:{age:58, gender:"Male", city:"Chennai", occupation:"Retired (Ex-Govt. Employee)", marital_status:"Married", dependents:0},
+    financial:{monthly_income:40000, account_balance:820000, monthly_expenses:25000, savings_amount:600000, credit_score:760},
+    banking:{monthly_transactions:12, avg_transaction_amount:5000, upi:10, online:15, cash:75, digital_usage_score:0.20},
+    products:{has_savings_account:true, has_credit_card:false, has_personal_loan:false, has_home_loan:false, has_fd:true, has_insurance:true, has_investment:false},
+    relationship:{customer_tenure:"15 years", branch_visits:6, mobile_banking_usage:"Low", internet_banking_usage:"Low"},
+    marketing:{previous_campaigns:2, campaign_responses:2, last_campaign_response:"Responded — Fixed deposit renewal", preferred_channel:"Phone Call"},
+    genai:{
+      score:0.68,
+      factors:["Account balance ₹8,20,000, low deployment","15-year tenure, high branch reliance","No investment product held","Low digital usage — 0.20"],
+      target_reason:"The customer is a 58-year-old retiree in Chennai with a large idle balance of ₹8,20,000 sitting mostly in savings and FDs, a low digital usage score of 0.20, and 15 years of tenure with the branch. He has never held an investment product, and his consistent branch visits and past FD renewal response suggest he responds best to a relationship-led, low-risk conversation rather than a digital push.",
+      product:{name:"Balanced Advantage Fund — Conservative Plan", category:"Mutual Fund / Investment", eligibility:"Eligible", reason:"A low-to-moderate risk investment suited to a retiree with surplus idle savings, offering better long-term returns than a plain FD while preserving capital stability."},
+      channel:{name:"Phone Call", icon:"call", reason:"With low digital and internet banking usage but consistent branch visits, a relationship-manager call matches how he prefers to engage with the bank."},
+      strategy:{angle:"Put your idle savings to steadier work, without the volatility.", key_message:"A conservative, capital-protected investment plan designed for retirees who want better returns than a savings account without taking on stock-market-level risk.", offer:"Complimentary portfolio review with a relationship manager, no lock-in on the first ₹1,00,000."},
+      message:{
+        channel:"Phone Call",
+        body:"Talking points for the relationship manager:\n\n1. Thank Mr. Verma for 15 years of banking with us and acknowledge his recent FD renewal.\n2. Note that a meaningful part of his balance is sitting idle beyond his FD and could be working harder for him.\n3. Introduce the Balanced Advantage Fund (Conservative Plan) as a capital-protected step up from a savings account — no market-timing needed.\n4. Offer a complimentary portfolio review at the branch, in person, at his convenience.\n5. Reassure: no lock-in on the first ₹1,00,000 invested.",
+        cta:"Schedule Branch Review"
+      },
+      status:"Pending Review"
+    }
+  }
+];
+
+/* ---------- reference data for other views ---------- */
+const schemaSections = [
+  {name:"A. Demographics", fields:["customer_id","age","gender","city","occupation","marital_status","dependents"]},
+  {name:"B. Financial profile", fields:["monthly_income","account_balance","monthly_expenses","savings_amount","credit_score"]},
+  {name:"C. Banking behaviour", fields:["monthly_transactions","avg_transaction_amount","upi_transactions","online_transactions","cash_transactions","digital_usage_score"]},
+  {name:"D. Existing products", fields:["has_savings_account","has_credit_card","has_personal_loan","has_home_loan","has_fd","has_insurance","has_investment"]},
+  {name:"E. Customer relationship", fields:["customer_tenure","branch_visits","mobile_banking_usage","internet_banking_usage"]},
+  {name:"F. Marketing behaviour", fields:["previous_campaigns","campaign_responses","last_campaign_response","preferred_channel"]},
+  {name:"G. ML targets", fields:["target_credit_card","target_personal_loan","target_fd","target_insurance","target_investment"], target:true},
+];
+
+const pipelineSteps = [
+  {title:"Customer data", desc:"Raw demographic, financial, and behavioural records land from core banking."},
+  {title:"Preprocessing + feature engineering", desc:"Validation, cleaning, and derivation of Extended RFM and banking-behavioural features."},
+  {title:"K-Means segmentation", desc:"Customers are standardised and clustered into behavioural segments."},
+  {title:"XGBoost / CatBoost / Random Forest", desc:"Segment + original features feed three propensity models per product."},
+  {title:"Meta model / ensemble", desc:"Model outputs are compared and optionally blended into product propensity scores."},
+  {title:"Ranking, eligibility &amp; SHAP", desc:"Scores are ranked, filtered by eligibility and existing holdings, then explained with SHAP."},
+  {title:"GenAI personalisation", desc:"RAG over the product catalog + an LLM turn the SHAP explanation into a customer-ready message.", emph:true},
+];
+
+const modelStats = [
+  {name:"XGBoost", auc:0.891, precision:0.78, recall:0.74, f1:0.76, note:"Strongest on Credit Card propensity"},
+  {name:"CatBoost", auc:0.884, precision:0.76, recall:0.77, f1:0.77, note:"Strongest on Personal Loan propensity"},
+  {name:"Random Forest", auc:0.855, precision:0.71, recall:0.69, f1:0.70, note:"Baseline comparator"},
+  {name:"Meta model (ensemble)", auc:0.906, precision:0.81, recall:0.79, f1:0.80, note:"Selected for production", best:true},
+];
+
+const segments = [
+  {name:"Digital-First Professionals", count:1240, digital:0.85, product:"Premium Credit Card", desc:"High income, high digital usage, low branch reliance. Karan Mehta belongs here.", ex:"C1001"},
+  {name:"Cash-Flow Constrained SMEs", count:860, digital:0.50, product:"Personal Loan", desc:"Business owners and self-employed with expenses tracking close to income. Ananya Sharma belongs here.", ex:"C1002"},
+  {name:"Legacy High-Balance Savers", count:540, digital:0.25, product:"Investment / FD", desc:"Long-tenure, branch-first customers with idle surplus balances. Rajesh Verma belongs here.", ex:"C1003"},
+  {name:"Emerging Digital Savers", count:1960, digital:0.60, product:"FD / Insurance", desc:"Younger, moderate-income customers building savings habits, growing mobile banking usage.", ex:null},
+];
+
+const techStack = [
+  {label:"LangChain", icon:"layers"},
+  {label:"Llama 3.x (via Groq API)", icon:"cube"},
+  {label:"Sentence Transformers", icon:"chart"},
+  {label:"ChromaDB", icon:"db"},
+];
+
+/* ---------------- populate customer dropdown ---------------- */
+const sel = document.getElementById("customerSelect");
+customers.forEach(c=>{
+  const opt = document.createElement("option");
+  opt.value = c.id;
+  opt.textContent = `${c.id} — ${c.name}`;
+  sel.appendChild(opt);
+});
+
+/* ---------------- render: profile header ---------------- */
+function renderProfile(c){
+  document.getElementById("profileCard").innerHTML = `
+    <div class="profile-left">
+      <div class="avatar">${c.initials}</div>
+      <div>
+        <div class="profile-name">${c.name}</div>
+        <div class="profile-meta">
+          <span>${c.id}</span><span class="dot"></span>
+          <span>${c.demographics.occupation}</span><span class="dot"></span>
+          <span>${c.demographics.city}</span>
+        </div>
+        <div class="segment-pill">${sparkSvg()} ${c.segment}</div>
+      </div>
+    </div>
+    <div class="profile-stats">
+      <div class="pstat"><div class="pstat-label">Balance</div><div class="pstat-value">${inr(c.financial.account_balance)}</div></div>
+      <div class="pstat"><div class="pstat-label">Monthly income</div><div class="pstat-value">${inr(c.financial.monthly_income)}</div></div>
+      <div class="pstat"><div class="pstat-label">Credit score</div><div class="pstat-value">${c.financial.credit_score}</div></div>
+      <div class="pstat"><div class="pstat-label">Tenure</div><div class="pstat-value">${c.relationship.customer_tenure}</div></div>
+    </div>
+  `;
+}
+
+/* ---------------- render: client history column ---------------- */
+function renderHistory(c){
+  const d = c.demographics, f = c.financial, b = c.banking, p = c.products, r = c.relationship, m = c.marketing;
+
+  const productList = [
+    ["Savings account", p.has_savings_account],
+    ["Credit card", p.has_credit_card],
+    ["Personal loan", p.has_personal_loan],
+    ["Home loan", p.has_home_loan],
+    ["Fixed deposit", p.has_fd],
+    ["Insurance", p.has_insurance],
+    ["Investment", p.has_investment],
+  ];
+
+  const respondedCount = m.campaign_responses;
+  const campaignDots = Array.from({length:m.previous_campaigns}).map((_,i)=>
+    `<div class="camp-dot ${i < respondedCount ? "responded":""}"></div>`
+  ).join("");
+
+  document.getElementById("colHistory").innerHTML = `
+    <div class="card fade-in">
+      <div class="card-head"><div class="card-title"><h2>Demographics</h2></div></div>
+      <dl class="dl">
+        <div class="dl-item"><dt>Age</dt><dd>${d.age}</dd></div>
+        <div class="dl-item"><dt>Gender</dt><dd>${d.gender}</dd></div>
+        <div class="dl-item"><dt>City</dt><dd>${d.city}</dd></div>
+        <div class="dl-item"><dt>Occupation</dt><dd>${d.occupation}</dd></div>
+        <div class="dl-item"><dt>Marital status</dt><dd>${d.marital_status}</dd></div>
+        <div class="dl-item"><dt>Dependents</dt><dd>${d.dependents}</dd></div>
+      </dl>
+    </div>
+
+    <div class="card fade-in">
+      <div class="card-head"><div class="card-title"><h2>Financial profile</h2></div></div>
+      <dl class="dl">
+        <div class="dl-item"><dt>Monthly income</dt><dd>${inr(f.monthly_income)}</dd></div>
+        <div class="dl-item"><dt>Account balance</dt><dd>${inr(f.account_balance)}</dd></div>
+        <div class="dl-item"><dt>Monthly expenses</dt><dd>${inr(f.monthly_expenses)}</dd></div>
+        <div class="dl-item"><dt>Savings amount</dt><dd>${inr(f.savings_amount)}</dd></div>
+      </dl>
+      <div style="margin-top:14px;">
+        <dt style="font-size:10.5px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.4px;font-weight:600;">Credit score</dt>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:5px;">
+          <span style="font-size:14px;font-weight:700;">${f.credit_score} / 900</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:0%" data-target="${(f.credit_score/900*100).toFixed(0)}"></div></div>
+      </div>
+    </div>
+
+    <div class="card fade-in">
+      <div class="card-head"><div class="card-title"><h2>Banking behaviour</h2></div></div>
+      <dl class="dl">
+        <div class="dl-item"><dt>Monthly transactions</dt><dd>${b.monthly_transactions}</dd></div>
+        <div class="dl-item"><dt>Avg. transaction</dt><dd>${inr(b.avg_transaction_amount)}</dd></div>
+      </dl>
+      <div style="margin-top:14px;">
+        <dt style="font-size:10.5px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.4px;font-weight:600;">Digital usage score</dt>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:5px;">
+          <span style="font-size:14px;font-weight:700;">${b.digital_usage_score.toFixed(2)}</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:0%" data-target="${(b.digital_usage_score*100).toFixed(0)}"></div></div>
+      </div>
+      <div style="margin-top:14px;">
+        <dt style="font-size:10.5px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.4px;font-weight:600;">Transaction mix</dt>
+        <div class="split-bar">
+          <span style="width:0%;background:var(--teal-900)" data-target="${b.upi}"></span>
+          <span style="width:0%;background:var(--green-500)" data-target="${b.online}"></span>
+          <span style="width:0%;background:var(--teal-100)" data-target="${b.cash}"></span>
+        </div>
+        <div class="split-legend">
+          <div><i style="background:var(--teal-900)"></i>UPI ${pct(b.upi/100)}</div>
+          <div><i style="background:var(--green-500)"></i>Online ${pct(b.online/100)}</div>
+          <div><i style="background:var(--teal-100)"></i>Cash ${pct(b.cash/100)}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card fade-in">
+      <div class="card-head"><div class="card-title"><h2>Existing products</h2></div></div>
+      <div class="chip-grid">
+        ${productList.map(([label,held])=>`
+          <div class="chip ${held?"held":""}">
+            <span class="dot-ico">${held?checkSvg():xSvg()}</span>
+            ${label}
+          </div>`).join("")}
+      </div>
+    </div>
+
+    <div class="card fade-in">
+      <div class="card-head"><div class="card-title"><h2>Customer relationship</h2></div></div>
+      <div class="rel-row"><span class="rel-label">Tenure with bank</span><span class="rel-value">${r.customer_tenure}</span></div>
+      <div class="rel-row"><span class="rel-label">Branch visits (recent)</span><span class="rel-value">${r.branch_visits}</span></div>
+      <div class="rel-row"><span class="rel-label">Mobile banking usage</span><span class="usage-tag usage-${r.mobile_banking_usage}">${r.mobile_banking_usage}</span></div>
+      <div class="rel-row"><span class="rel-label">Internet banking usage</span><span class="usage-tag usage-${r.internet_banking_usage}">${r.internet_banking_usage}</span></div>
+    </div>
+
+    <div class="card fade-in">
+      <div class="card-head"><div class="card-title"><h2>Marketing behaviour</h2></div></div>
+      <div class="rel-row"><span class="rel-label">Preferred channel</span><span class="rel-value">${m.preferred_channel}</span></div>
+      <div class="rel-row"><span class="rel-label">Campaign responses</span><span class="rel-value">${m.campaign_responses} of ${m.previous_campaigns}</span></div>
+      <div class="campaign-strip">${campaignDots}</div>
+      <div class="last-resp">Last response: <b>${m.last_campaign_response}</b></div>
+    </div>
+  `;
+
+  requestAnimationFrame(()=>{
+    document.querySelectorAll("#colHistory .bar-fill, #colHistory .split-bar span").forEach(el=>{
+      el.style.width = el.dataset.target + "%";
+    });
+  });
+}
+
+/* ---------------- render: GenAI column ---------------- */
+function renderAI(c){
+  const g = c.genai;
+  const circumference = 2 * Math.PI * 33;
+  const offset = circumference * (1 - g.score);
+
+  const messageBlock = g.message.channel === "Phone Call"
+    ? `<div class="msg-call-badge">${iconSvg("call")} Relationship-manager call script</div>
+       <div class="msg-text">${g.message.body}</div>`
+    : `<div class="msg-frame">
+         <div class="msg-chrome"><i></i><i></i><i></i><span>${g.message.channel} preview</span></div>
+         <div class="msg-body">
+           ${g.message.subject ? `<div class="msg-subject">${g.message.subject}</div>` : ""}
+           <div class="msg-text">${g.message.body}</div>
+         </div>
+       </div>`;
+
+  document.getElementById("colAI").innerHTML = `
+    <div class="trail fade-in">
+      <div class="trail-step"><span class="tdot"></span>ML Output</div>
+      <div class="trail-arrow"></div>
+      <div class="trail-step"><span class="tdot"></span>RAG Retrieval</div>
+      <div class="trail-arrow"></div>
+      <div class="trail-step"><span class="tdot"></span>LLM (Llama 3.x)</div>
+      <div class="trail-arrow"></div>
+      <div class="trail-step final"><span class="tdot"></span>Generated Output</div>
+    </div>
+
+    <div class="card ai-card fade-in">
+      <div class="card-head">
+        <div class="card-title">${sparkSvg()}<h2>Recommended product</h2></div>
+        <span class="card-sub">Score ${(g.score*100).toFixed(0)}%</span>
+      </div>
+      <div class="rec-top">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 78 78">
+            <circle class="ring-track" cx="39" cy="39" r="33"/>
+            <circle class="ring-fill" cx="39" cy="39" r="33" stroke-dasharray="${circumference}" stroke-dashoffset="${circumference}" data-offset="${offset}"/>
+          </svg>
+          <div class="ring-label"><b>${(g.score*100).toFixed(0)}%</b><span>match</span></div>
+        </div>
+        <div>
+          <div class="rec-name">${g.product.name}</div>
+          <div class="rec-cat">${g.product.category}</div>
+          <div class="elig-badge">${checkSvg()} ${g.product.eligibility}</div>
+        </div>
+      </div>
+
+      <div class="reason-block">
+        <div class="reason-eyebrow">${sparkSvg()} Why this customer</div>
+        <p>${g.target_reason}</p>
+        <div class="factor-chips">
+          ${g.factors.map(f=>`<span class="factor-chip">${f}</span>`).join("")}
+        </div>
+      </div>
+    </div>
+
+    <div class="card fade-in">
+      <div class="card-head"><div class="card-title"><h2>Channel &amp; strategy</h2></div></div>
+      <div class="channel-row">
+        <div class="channel-ico">${iconSvg(g.channel.icon)}</div>
+        <div>
+          <div class="channel-name">${g.channel.name}</div>
+          <div class="channel-reason">${g.channel.reason}</div>
+        </div>
+      </div>
+      <div class="strategy-grid">
+        <div class="strategy-item"><dt>Marketing angle</dt><dd>${g.strategy.angle}</dd></div>
+        <div class="strategy-item"><dt>Key message</dt><dd>${g.strategy.key_message}</dd></div>
+      </div>
+      <div class="offer-strip">${sparkSvg()}<span>${g.strategy.offer}</span></div>
+    </div>
+
+    <div class="card fade-in">
+      <div class="card-head"><div class="card-title"><h2>Generated customer message</h2></div></div>
+      ${messageBlock}
+      <div class="msg-cta">${g.message.cta} ${arrowSvg()}</div>
+    </div>
+  `;
+
+  requestAnimationFrame(()=>{
+    const ring = document.querySelector("#colAI .ring-fill");
+    if(ring) ring.style.strokeDashoffset = ring.dataset.offset;
+  });
+}
+
+function renderCustomer360(id){
+  const c = customers.find(x=>x.id===id) || customers[0];
+  renderProfile(c);
+  renderHistory(c);
+  renderAI(c);
+}
+
+/* ---------------- render: Datasets view ---------------- */
+function renderDatasets(){
+  document.getElementById("schemaGrid").innerHTML = schemaSections.map(s=>`
+    <div class="card schema-card fade-in">
+      <div class="card-head"><div class="card-title"><h2>${s.name}</h2></div><span class="card-sub">${s.fields.length} fields</span></div>
+      <div class="field-chips">
+        ${s.fields.map(f=>`<span class="field-chip ${s.target?"target":""}">${f}</span>`).join("")}
+      </div>
+    </div>
+  `).join("");
+
+  const rows = customers.map(c=>`
+    <tr>
+      <td><div class="cell-cust"><div class="cell-avatar">${c.initials}</div><div><div class="cell-name">${c.id}</div><div class="cell-sub">${c.name}</div></div></div></td>
+      <td>${c.demographics.age}</td>
+      <td>${c.demographics.city}</td>
+      <td>${c.demographics.occupation}</td>
+      <td>${inr(c.financial.monthly_income)}</td>
+      <td>${inr(c.financial.account_balance)}</td>
+      <td>${c.financial.credit_score}</td>
+      <td>${c.banking.digital_usage_score.toFixed(2)}</td>
+    </tr>
+  `).join("");
+
+  document.getElementById("sampleTable").innerHTML = `
+    <thead><tr>
+      <th>Customer</th><th>Age</th><th>City</th><th>Occupation</th>
+      <th>Income</th><th>Balance</th><th>Credit score</th><th>Digital score</th>
+    </tr></thead>
+    <tbody>${rows}</tbody>
+  `;
+}
+
+/* ---------------- render: Models view ---------------- */
+function renderModels(){
+  document.getElementById("pipelineStepper").innerHTML = pipelineSteps.map((s,i)=>`
+    <div class="step">
+      <div class="step-rail">
+        <div class="step-dot ${s.emph?"emph":""}"></div>
+        ${i < pipelineSteps.length-1 ? `<div class="step-line"></div>` : ""}
+      </div>
+      <div class="step-body">
+        <div class="step-title">${s.title}</div>
+        <div class="step-desc">${s.desc}</div>
+      </div>
+    </div>
+  `).join("");
+
+  document.getElementById("modelTable").innerHTML = `
+    <thead><tr><th>Model</th><th>AUC</th><th>Precision</th><th>Recall</th><th>F1</th><th>Note</th></tr></thead>
+    <tbody>
+      ${modelStats.map(m=>`
+        <tr>
+          <td>${m.name} ${m.best?`<span class="badge-prod">PRODUCTION</span>`:""}</td>
+          <td class="${m.best?"best":""}">${m.auc.toFixed(3)}</td>
+          <td>${m.precision.toFixed(2)}</td>
+          <td>${m.recall.toFixed(2)}</td>
+          <td>${m.f1.toFixed(2)}</td>
+          <td style="color:var(--ink-faint);font-weight:500;">${m.note}</td>
+        </tr>
+      `).join("")}
+    </tbody>
+  `;
+
+  document.getElementById("segmentGrid").innerHTML = segments.map(s=>`
+    <div class="card segment-card fade-in">
+      <div class="sc-top">
+        <div>
+          <h3>${s.name}</h3>
+          <div class="sc-count">${s.count.toLocaleString("en-IN")}<span>customers</span></div>
+        </div>
+      </div>
+      <div class="sc-desc">${s.desc}</div>
+      <div class="sc-top-product">Top propensity: ${s.product} · avg. digital score ${s.digital.toFixed(2)}</div>
+    </div>
+  `).join("");
+}
+
+/* ---------------- render: Campaigns view ---------------- */
+function renderCampaigns(){
+  const rows = customers.map(c=>`
+    <tr class="clickable" data-goto="${c.id}" tabindex="0" role="button" aria-label="Open ${c.name}'s full profile">
+      <td><div class="cell-cust"><div class="cell-avatar">${c.initials}</div><div><div class="cell-name">${c.name}</div><div class="cell-sub">${c.id}</div></div></div></td>
+      <td>${c.segment}</td>
+      <td>${c.genai.product.name}</td>
+      <td>${c.genai.channel.name}</td>
+      <td>${(c.genai.score*100).toFixed(0)}%</td>
+      <td><span class="status-badge status-${c.genai.status.split(" ")[0]}">${c.genai.status}</span></td>
+    </tr>
+  `).join("");
+
+  document.getElementById("campaignTable").innerHTML = `
+    <thead><tr><th>Customer</th><th>Segment</th><th>Recommended product</th><th>Channel</th><th>Score</th><th>Status</th></tr></thead>
+    <tbody>${rows}</tbody>
+  `;
+
+  document.querySelectorAll("#campaignTable tr.clickable").forEach(row=>{
+    const open = ()=>{
+      sel.value = row.dataset.goto;
+      renderCustomer360(row.dataset.goto);
+      switchView("customer360");
+    };
+    row.addEventListener("click", open);
+    row.addEventListener("keydown", e=>{
+      if(e.key==="Enter" || e.key===" "){ e.preventDefault(); open(); }
+    });
+  });
+
+  document.getElementById("stackChips").innerHTML = techStack.map(t=>`
+    <div class="stack-chip">${iconSvg(t.icon)}${t.label}</div>
+  `).join("");
+}
+
+/* ---------------- render: Review Queue view ---------------- */
+const decisions = {}; // id -> "approved" | "rejected"
+function renderReview(){
+  const pending = customers.filter(c=>c.genai.status==="Pending Review" || decisions[c.id]);
+  const rowsHtml = customers.map(c=>{
+    const decided = decisions[c.id];
+    const isPending = c.genai.status==="Pending Review" && !decided;
+    return `
+    <div class="queue-row" data-id="${c.id}">
+      <div class="queue-main">
+        <div class="queue-score">${(c.genai.score*100).toFixed(0)}%</div>
+        <div>
+          <div class="cell-name">${c.name} <span class="cell-sub">${c.id}</span></div>
+          <div class="queue-product">${c.genai.product.name} · via ${c.genai.channel.name}</div>
+        </div>
+      </div>
+      <div class="queue-actions">
+        ${decided === "approved" ? `<span class="decision-badge approved">${checkSvg()} Approved</span>` : ""}
+        ${decided === "rejected" ? `<span class="decision-badge rejected">${xSvg()} Rejected</span>` : ""}
+        ${!decided && isPending ? `
+          <button class="qbtn approve" data-action="approve" data-id="${c.id}">${checkSvg()} Approve</button>
+          <button class="qbtn reject" data-action="reject" data-id="${c.id}">${xSvg()} Reject</button>
+        ` : ""}
+        ${!decided && !isPending ? `<span class="decision-badge approved">${checkSvg()} Sent</span>` : ""}
+        <button class="qbtn" data-action="view" data-id="${c.id}">View profile</button>
+      </div>
+    </div>`;
+  }).join("");
+
+  document.getElementById("reviewCard").innerHTML = `
+    <div class="card-head">
+      <div class="card-title"><h2>Awaiting sign-off</h2></div>
+      <span class="card-sub">${customers.filter(c=>c.genai.status==="Pending Review" && !decisions[c.id]).length} pending</span>
+    </div>
+    ${rowsHtml}
+  `;
+
+  document.querySelectorAll("#reviewCard [data-action]").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const id = btn.dataset.id;
+      const action = btn.dataset.action;
+      if(action === "approve"){ decisions[id] = "approved"; renderReview(); updateQueueBadge(); }
+      if(action === "reject"){ decisions[id] = "rejected"; renderReview(); updateQueueBadge(); }
+      if(action === "view"){ sel.value = id; renderCustomer360(id); switchView("customer360"); }
+    });
+  });
+}
+function updateQueueBadge(){
+  const n = customers.filter(c=>c.genai.status==="Pending Review" && !decisions[c.id]).length;
+  const badge = document.getElementById("queueBadge");
+  badge.textContent = n;
+  badge.style.display = n>0 ? "inline-block" : "none";
+}
+
+/* ---------------- view routing ---------------- */
+const views = ["customer360","datasets","models","campaigns","review"];
+function switchView(name){
+  views.forEach(v=>{
+    document.getElementById("view-"+v).classList.toggle("active", v===name);
+  });
+  document.querySelectorAll(".nav-item").forEach(btn=>{
+    btn.classList.toggle("active", btn.dataset.view===name);
+  });
+}
+document.getElementById("mainNav").addEventListener("click", e=>{
+  const btn = e.target.closest(".nav-item");
+  if(!btn) return;
+  switchView(btn.dataset.view);
+});
+
+/* ---------------- wire up ---------------- */
+sel.addEventListener("change", e=>renderCustomer360(e.target.value));
+document.getElementById("exportBtn").addEventListener("click", ()=>window.print());
+
+renderCustomer360(customers[0].id);
+renderDatasets();
+renderModels();
+renderCampaigns();
+renderReview();
+updateQueueBadge();
+</script>
+</body>
+</html>

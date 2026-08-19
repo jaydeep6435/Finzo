@@ -1,0 +1,288 @@
+{
+  "split_strategy": "Grouped Customer Split (GroupKFold by customer_id, 70% Train / 15% Validation / 15% Test)",
+  "split_stats": {
+    "train": {
+      "rows": 100637,
+      "customers": 34636,
+      "positives": 7093,
+      "negatives": 93544,
+      "positive_rate_pct": 7.05
+    },
+    "validation": {
+      "rows": 21487,
+      "customers": 7422,
+      "positives": 1511,
+      "negatives": 19976,
+      "positive_rate_pct": 7.03
+    },
+    "test": {
+      "rows": 21601,
+      "customers": 7422,
+      "positives": 1567,
+      "negatives": 20034,
+      "positive_rate_pct": 7.25
+    }
+  },
+  "customer_overlap": {
+    "train_validation_overlap": 0,
+    "train_test_overlap": 0,
+    "validation_test_overlap": 0
+  },
+  "features": {
+    "total_candidate_features": 86,
+    "numerical_features_count": 45,
+    "categorical_features_count": 41,
+    "onehot_encoded_string_features_count": 30
+  },
+  "product_distributions": {
+    "P001": {
+      "product_name": "Everyday Credit Card",
+      "train": {
+        "rows": 7356,
+        "positives": 489,
+        "negatives": 6867,
+        "positive_rate_pct": 6.65,
+        "unique_customers": 6235
+      },
+      "validation": {
+        "rows": 1639,
+        "positives": 102,
+        "negatives": 1537,
+        "positive_rate_pct": 6.22,
+        "unique_customers": 1377
+      },
+      "test": {
+        "rows": 1535,
+        "positives": 101,
+        "negatives": 1434,
+        "positive_rate_pct": 6.58,
+        "unique_customers": 1290
+      }
+    },
+    "P002": {
+      "product_name": "Premium Rewards Credit Card",
+      "train": {
+        "rows": 6421,
+        "positives": 486,
+        "negatives": 5935,
+        "positive_rate_pct": 7.57,
+        "unique_customers": 5644
+      },
+      "validation": {
+        "rows": 1346,
+        "positives": 98,
+        "negatives": 1248,
+        "positive_rate_pct": 7.28,
+        "unique_customers": 1196
+      },
+      "test": {
+        "rows": 1376,
+        "positives": 99,
+        "negatives": 1277,
+        "positive_rate_pct": 7.19,
+        "unique_customers": 1218
+      }
+    },
+    "P003": {
+      "product_name": "Quick Personal Loan",
+      "train": {
+        "rows": 13108,
+        "positives": 964,
+        "negatives": 12144,
+        "positive_rate_pct": 7.35,
+        "unique_customers": 10903
+      },
+      "validation": {
+        "rows": 2872,
+        "positives": 202,
+        "negatives": 2670,
+        "positive_rate_pct": 7.03,
+        "unique_customers": 2388
+      },
+      "test": {
+        "rows": 2850,
+        "positives": 202,
+        "negatives": 2648,
+        "positive_rate_pct": 7.09,
+        "unique_customers": 2331
+      }
+    },
+    "P004": {
+      "product_name": "Dream Home Loan",
+      "train": {
+        "rows": 12662,
+        "positives": 905,
+        "negatives": 11757,
+        "positive_rate_pct": 7.15,
+        "unique_customers": 10476
+      },
+      "validation": {
+        "rows": 2723,
+        "positives": 194,
+        "negatives": 2529,
+        "positive_rate_pct": 7.12,
+        "unique_customers": 2222
+      },
+      "test": {
+        "rows": 2749,
+        "positives": 208,
+        "negatives": 2541,
+        "positive_rate_pct": 7.57,
+        "unique_customers": 2271
+      }
+    },
+    "P005": {
+      "product_name": "Secure Fixed Deposit",
+      "train": {
+        "rows": 9439,
+        "positives": 634,
+        "negatives": 8805,
+        "positive_rate_pct": 6.72,
+        "unique_customers": 8159
+      },
+      "validation": {
+        "rows": 2020,
+        "positives": 108,
+        "negatives": 1912,
+        "positive_rate_pct": 5.35,
+        "unique_customers": 1744
+      },
+      "test": {
+        "rows": 2073,
+        "positives": 165,
+        "negatives": 1908,
+        "positive_rate_pct": 7.96,
+        "unique_customers": 1782
+      }
+    },
+    "P006": {
+      "product_name": "Growth Mutual Fund Plan",
+      "train": {
+        "rows": 9874,
+        "positives": 610,
+        "negatives": 9264,
+        "positive_rate_pct": 6.18,
+        "unique_customers": 8384
+      },
+      "validation": {
+        "rows": 2163,
+        "positives": 149,
+        "negatives": 2014,
+        "positive_rate_pct": 6.89,
+        "unique_customers": 1824
+      },
+      "test": {
+        "rows": 2087,
+        "positives": 138,
+        "negatives": 1949,
+        "positive_rate_pct": 6.61,
+        "unique_customers": 1787
+      }
+    },
+    "P007": {
+      "product_name": "Family Life Insurance",
+      "train": {
+        "rows": 11172,
+        "positives": 737,
+        "negatives": 10435,
+        "positive_rate_pct": 6.6,
+        "unique_customers": 9340
+      },
+      "validation": {
+        "rows": 2374,
+        "positives": 188,
+        "negatives": 2186,
+        "positive_rate_pct": 7.92,
+        "unique_customers": 1976
+      },
+      "test": {
+        "rows": 2452,
+        "positives": 178,
+        "negatives": 2274,
+        "positive_rate_pct": 7.26,
+        "unique_customers": 2042
+      }
+    },
+    "P008": {
+      "product_name": "Premium Savings Account",
+      "train": {
+        "rows": 10500,
+        "positives": 808,
+        "negatives": 9692,
+        "positive_rate_pct": 7.7,
+        "unique_customers": 9015
+      },
+      "validation": {
+        "rows": 2127,
+        "positives": 141,
+        "negatives": 1986,
+        "positive_rate_pct": 6.63,
+        "unique_customers": 1862
+      },
+      "test": {
+        "rows": 2234,
+        "positives": 155,
+        "negatives": 2079,
+        "positive_rate_pct": 6.94,
+        "unique_customers": 1909
+      }
+    },
+    "P009": {
+      "product_name": "Digital-First Savings Account",
+      "train": {
+        "rows": 10568,
+        "positives": 745,
+        "negatives": 9823,
+        "positive_rate_pct": 7.05,
+        "unique_customers": 9134
+      },
+      "validation": {
+        "rows": 2220,
+        "positives": 170,
+        "negatives": 2050,
+        "positive_rate_pct": 7.66,
+        "unique_customers": 1915
+      },
+      "test": {
+        "rows": 2224,
+        "positives": 183,
+        "negatives": 2041,
+        "positive_rate_pct": 8.23,
+        "unique_customers": 1904
+      }
+    },
+    "P010": {
+      "product_name": "Two-Wheeler / Auto Loan",
+      "train": {
+        "rows": 9537,
+        "positives": 715,
+        "negatives": 8822,
+        "positive_rate_pct": 7.5,
+        "unique_customers": 8257
+      },
+      "validation": {
+        "rows": 2003,
+        "positives": 159,
+        "negatives": 1844,
+        "positive_rate_pct": 7.94,
+        "unique_customers": 1755
+      },
+      "test": {
+        "rows": 2021,
+        "positives": 138,
+        "negatives": 1883,
+        "positive_rate_pct": 6.83,
+        "unique_customers": 1740
+      }
+    }
+  },
+  "p005_leakage_rule": {
+    "feature": "term_deposit_subscribed",
+    "p005_status": "EXCLUDED",
+    "other_products_status": "RETAINED"
+  },
+  "warnings": [
+    "Class imbalance is ~7.08% overall; model weighting or thresholding will be evaluated during training.",
+    "Customer demographic and financial features reflect baseline snapshot rather than point-in-time time-series."
+  ]
+}

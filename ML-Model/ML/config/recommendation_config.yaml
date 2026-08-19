@@ -1,0 +1,37 @@
+trainable_products:
+  - P001
+  - P002
+  - P003
+  - P004
+  - P005
+  - P006
+  - P007
+  - P008
+  - P009
+  - P010
+
+catalog_only_products:
+  - P011
+  - P012
+  - P013
+  - P014
+  - P015
+  - P016
+
+top_n: 3
+
+use_calibrated_probability: true
+
+threshold_rule: product_specific
+
+exclude_already_owned: true
+
+apply_eligibility_rules: true
+
+feature_unscaling:
+  age_mean: 37.22632
+  age_std: 11.357216
+  income_mean: 62831.462
+  income_std: 36939.14714
+  credit_score_mean: 575.83816
+  credit_score_std: 91.53453

@@ -1,0 +1,13 @@
+project_name: cogni_npn
+
+random_seed: 42
+
+models:
+  xgboost: true
+  lightgbm: true
+  random_forest: true
+
+meta_model: false
+
+recommendation:
+  top_n: 3

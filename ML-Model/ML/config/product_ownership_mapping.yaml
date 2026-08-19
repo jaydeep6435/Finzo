@@ -1,0 +1,82 @@
+P001:
+  product_name: "Everyday Credit Card"
+  ownership_fields:
+    - has_credit_card
+  ownership_enforceable: true
+  ownership_logic: any
+  ownership_condition: "has_credit_card == 1"
+
+P002:
+  product_name: "Premium Rewards Credit Card"
+  ownership_fields:
+    - has_credit_card
+  ownership_enforceable: true
+  ownership_logic: any
+  ownership_condition: "has_credit_card == 1"
+
+P003:
+  product_name: "Quick Personal Loan"
+  ownership_fields:
+    - has_personal_loan
+  ownership_enforceable: true
+  ownership_logic: any
+  ownership_condition: "has_personal_loan == 1"
+
+P004:
+  product_name: "Dream Home Loan"
+  ownership_fields:
+    - has_home_loan
+  ownership_enforceable: true
+  ownership_logic: any
+  ownership_condition: "has_home_loan == 1"
+
+P005:
+  product_name: "Secure Fixed Deposit"
+  ownership_fields:
+    - has_fd
+    - term_deposit_subscribed
+  ownership_enforceable: true
+  ownership_logic: any
+  ownership_condition: "has_fd == 1 or term_deposit_subscribed == 1"
+
+P006:
+  product_name: "Growth Mutual Fund Plan"
+  ownership_fields:
+    - has_investment
+  ownership_enforceable: true
+  ownership_logic: any
+  ownership_condition: "has_investment == 1"
+
+P007:
+  product_name: "Family Life Insurance"
+  ownership_fields:
+    - has_insurance
+  ownership_enforceable: true
+  ownership_logic: any
+  ownership_condition: "has_insurance == 1"
+
+P008:
+  product_name: "Premium Savings Account"
+  ownership_fields:
+    - has_savings_account
+  ownership_enforceable: true
+  ownership_logic: any
+  ownership_condition: "has_savings_account == 1"
+  limitation: "The supplied data has only a generic savings-account flag; it cannot distinguish Premium Savings ownership. Per approved MVP business rule, any savings-account owner is excluded."
+
+P009:
+  product_name: "Digital-First Savings Account"
+  ownership_fields:
+    - has_savings_account
+  ownership_enforceable: true
+  ownership_logic: any
+  ownership_condition: "has_savings_account == 1"
+  limitation: "The supplied data has only a generic savings-account flag; it cannot distinguish Digital-First Savings ownership. Per approved MVP business rule, any savings-account owner is excluded."
+
+P010:
+  product_name: "Two-Wheeler / Auto Loan"
+  ownership_fields: []
+  ownership_enforceable: false
+  ownership_status: "unavailable_not_enforceable"
+  ownership_condition: "false"
+  limitation: "No vehicle or auto-loan ownership field is supplied. Ownership must not be inferred from unrelated fields or campaign history."

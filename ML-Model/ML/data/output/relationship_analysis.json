@@ -1,0 +1,299 @@
+{
+  "trainable_product_ids": [
+    "P001",
+    "P002",
+    "P003",
+    "P004",
+    "P005",
+    "P006",
+    "P007",
+    "P008",
+    "P009",
+    "P010"
+  ],
+  "catalog_only_product_ids": [
+    "P011",
+    "P012",
+    "P013",
+    "P014",
+    "P015",
+    "P016"
+  ],
+  "segment_distribution": [
+    {
+      "cluster_id": 0,
+      "segment_name": "Low Savings Behavior",
+      "customer_count": 6436,
+      "percentage": 12.87
+    },
+    {
+      "cluster_id": 1,
+      "segment_name": "Low Tenure",
+      "customer_count": 6809,
+      "percentage": 13.62
+    },
+    {
+      "cluster_id": 2,
+      "segment_name": "High Investment Spend",
+      "customer_count": 18068,
+      "percentage": 36.14
+    },
+    {
+      "cluster_id": 3,
+      "segment_name": "High Recency (higher=less recent)",
+      "customer_count": 2947,
+      "percentage": 5.89
+    },
+    {
+      "cluster_id": 4,
+      "segment_name": "Low Credit Score",
+      "customer_count": 2459,
+      "percentage": 4.92
+    },
+    {
+      "cluster_id": 5,
+      "segment_name": "High Income",
+      "customer_count": 4896,
+      "percentage": 9.79
+    },
+    {
+      "cluster_id": 6,
+      "segment_name": "Low Investment Spend",
+      "customer_count": 4079,
+      "percentage": 8.16
+    },
+    {
+      "cluster_id": 7,
+      "segment_name": "Low Spend Value",
+      "customer_count": 4306,
+      "percentage": 8.61
+    }
+  ],
+  "campaign_observation_structure": {
+    "total_campaign_rows": 143725,
+    "unique_customers": 49480,
+    "unique_campaign_ids": 143725,
+    "unique_products": 10,
+    "rows_per_customer_stats": {
+      "min": 1,
+      "max": 10,
+      "mean": 2.9,
+      "median": 3.0
+    },
+    "total_customer_product_pairs": 122080,
+    "single_interaction_pairs": 102858,
+    "multi_interaction_pairs": 19222,
+    "max_records_per_pair": 6
+  },
+  "product_breakdown_p001_p010": [
+    {
+      "product_id": "P001",
+      "product_name": "Everyday Credit Card",
+      "category": "Credit Card",
+      "campaign_rows": 10530,
+      "unique_customers": 8902,
+      "positive_responses": 692,
+      "negative_responses": 9838,
+      "positive_rate_pct": 6.57
+    },
+    {
+      "product_id": "P002",
+      "product_name": "Premium Rewards Credit Card",
+      "category": "Credit Card",
+      "campaign_rows": 9143,
+      "unique_customers": 8058,
+      "positive_responses": 683,
+      "negative_responses": 8460,
+      "positive_rate_pct": 7.47
+    },
+    {
+      "product_id": "P003",
+      "product_name": "Quick Personal Loan",
+      "category": "Personal Loan",
+      "campaign_rows": 18830,
+      "unique_customers": 15622,
+      "positive_responses": 1368,
+      "negative_responses": 17462,
+      "positive_rate_pct": 7.27
+    },
+    {
+      "product_id": "P004",
+      "product_name": "Dream Home Loan",
+      "category": "Home Loan",
+      "campaign_rows": 18134,
+      "unique_customers": 14969,
+      "positive_responses": 1307,
+      "negative_responses": 16827,
+      "positive_rate_pct": 7.21
+    },
+    {
+      "product_id": "P005",
+      "product_name": "Secure Fixed Deposit",
+      "category": "Fixed Deposit",
+      "campaign_rows": 13532,
+      "unique_customers": 11685,
+      "positive_responses": 907,
+      "negative_responses": 12625,
+      "positive_rate_pct": 6.7
+    },
+    {
+      "product_id": "P006",
+      "product_name": "Growth Mutual Fund Plan",
+      "category": "Investment",
+      "campaign_rows": 14124,
+      "unique_customers": 11995,
+      "positive_responses": 897,
+      "negative_responses": 13227,
+      "positive_rate_pct": 6.35
+    },
+    {
+      "product_id": "P007",
+      "product_name": "Family Life Insurance",
+      "category": "Life Insurance",
+      "campaign_rows": 15998,
+      "unique_customers": 13358,
+      "positive_responses": 1103,
+      "negative_responses": 14895,
+      "positive_rate_pct": 6.89
+    },
+    {
+      "product_id": "P008",
+      "product_name": "Premium Savings Account",
+      "category": "Savings Account",
+      "campaign_rows": 14861,
+      "unique_customers": 12786,
+      "positive_responses": 1104,
+      "negative_responses": 13757,
+      "positive_rate_pct": 7.43
+    },
+    {
+      "product_id": "P009",
+      "product_name": "Digital-First Savings Account",
+      "category": "Savings Account",
+      "campaign_rows": 15012,
+      "unique_customers": 12953,
+      "positive_responses": 1098,
+      "negative_responses": 13914,
+      "positive_rate_pct": 7.31
+    },
+    {
+      "product_id": "P010",
+      "product_name": "Two-Wheeler / Auto Loan",
+      "category": "Vehicle Loan",
+      "campaign_rows": 13561,
+      "unique_customers": 11752,
+      "positive_responses": 1012,
+      "negative_responses": 12549,
+      "positive_rate_pct": 7.46
+    }
+  ],
+  "catalog_only_breakdown_p011_p016": [
+    {
+      "product_id": "P011",
+      "product_name": "Recurring Deposit",
+      "category": "Deposit",
+      "reason_not_trainable": "No historical campaign observations currently available in campaign_history_training_ready.csv"
+    },
+    {
+      "product_id": "P012",
+      "product_name": "Education Loan",
+      "category": "Education Loan",
+      "reason_not_trainable": "No historical campaign observations currently available in campaign_history_training_ready.csv"
+    },
+    {
+      "product_id": "P013",
+      "product_name": "Gold Loan",
+      "category": "Secured Loan",
+      "reason_not_trainable": "No historical campaign observations currently available in campaign_history_training_ready.csv"
+    },
+    {
+      "product_id": "P014",
+      "product_name": "MSME / Business Loan",
+      "category": "Business Loan",
+      "reason_not_trainable": "No historical campaign observations currently available in campaign_history_training_ready.csv"
+    },
+    {
+      "product_id": "P015",
+      "product_name": "Health Insurance",
+      "category": "Health Insurance",
+      "reason_not_trainable": "No historical campaign observations currently available in campaign_history_training_ready.csv"
+    },
+    {
+      "product_id": "P016",
+      "product_name": "Travel / Lifestyle Credit Card",
+      "category": "Credit Card",
+      "reason_not_trainable": "No historical campaign observations currently available in campaign_history_training_ready.csv"
+    }
+  ],
+  "customer_coverage": {
+    "total_customers_in_full": 50000,
+    "customers_with_campaign_history": 49480,
+    "customers_without_campaign_history": 520,
+    "orphan_campaign_customers": 0,
+    "coverage_percentage": 98.96
+  },
+  "relationship_integrity": {
+    "campaign_rows_with_matching_customer": 143725,
+    "campaign_rows_without_matching_customer": 0,
+    "campaign_rows_with_valid_segment": 143725,
+    "campaign_rows_without_segment": 0
+  },
+  "leakage_table": [
+    {
+      "column": "converted",
+      "dataset": "campaign_history_training_ready",
+      "potential_leakage": "YES (TARGET)",
+      "reason": "Primary binary response outcome variable.",
+      "decision": "TARGET"
+    },
+    {
+      "column": "term_deposit_subscribed",
+      "dataset": "customer_kmeans_full",
+      "potential_leakage": "YES",
+      "reason": "Historical term deposit account flag. Potential feature leakage or label overlap for Fixed Deposit (P005) or Recurring Deposit (P011).",
+      "decision": "REVIEW"
+    },
+    {
+      "column": "has_credit_card",
+      "dataset": "customer_kmeans_full",
+      "potential_leakage": "NO",
+      "reason": "Baseline credit card ownership feature prior to campaign.",
+      "decision": "SAFE"
+    },
+    {
+      "column": "has_personal_loan",
+      "dataset": "customer_kmeans_full",
+      "potential_leakage": "NO",
+      "reason": "Baseline personal loan ownership feature prior to campaign.",
+      "decision": "SAFE"
+    },
+    {
+      "column": "has_home_loan",
+      "dataset": "customer_kmeans_full",
+      "potential_leakage": "NO",
+      "reason": "Baseline home loan ownership feature prior to campaign.",
+      "decision": "SAFE"
+    },
+    {
+      "column": "has_fd",
+      "dataset": "customer_kmeans_full",
+      "potential_leakage": "NO",
+      "reason": "Baseline fixed deposit ownership feature prior to campaign.",
+      "decision": "SAFE"
+    },
+    {
+      "column": "has_insurance",
+      "dataset": "customer_kmeans_full",
+      "potential_leakage": "NO",
+      "reason": "Baseline insurance ownership feature prior to campaign.",
+      "decision": "SAFE"
+    },
+    {
+      "column": "has_investment",
+      "dataset": "customer_kmeans_full",
+      "potential_leakage": "NO",
+      "reason": "Baseline investment ownership feature prior to campaign.",
+      "decision": "SAFE"
+    }
+  ]
+}

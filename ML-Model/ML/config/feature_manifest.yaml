@@ -1,0 +1,167 @@
+identifiers:
+- campaign_id
+- customer_id
+target: converted
+product_column: product_id
+segment_columns:
+- segment
+- cluster_name
+trainable_products:
+- P001
+- P002
+- P003
+- P004
+- P005
+- P006
+- P007
+- P008
+- P009
+- P010
+numerical_features:
+- campaign_days_since_start
+- campaign_month_sin
+- campaign_month_cos
+- campaign_dow_sin
+- campaign_dow_cos
+- offer_value
+- r_score
+- f_score
+- m_score
+- age
+- dependents
+- monthly_income
+- credit_score
+- customer_tenure_months
+- branch_visits
+- mobile_banking_usage
+- internet_banking_usage
+- app_logins_monthly
+- marketing_consent
+- recency_days
+- frequency_12m
+- monetary_12m
+- monthly_transaction_count
+- monthly_transaction_value
+- avg_transaction_amount
+- debit_transaction_count
+- credit_transaction_count
+- avg_debit_amount
+- avg_credit_amount
+- salary_credit_frequency
+- salary_credit_consistency
+- days_since_last_salary_credit
+- essential_spending_ratio
+- discretionary_spending_ratio
+- online_spending_ratio
+- investment_spending_ratio
+- active_transaction_months
+- transaction_consistency
+- large_transaction_frequency
+- net_disposable_income
+- emi_ratio
+- savings_ratio
+- balance_income_ratio
+- debt_income_ratio
+- digital_transaction_ratio
+categorical_features:
+- city
+- occupation
+- segment
+- cluster_name
+- term_deposit_subscribed
+- has_credit_card
+- has_personal_loan
+- has_home_loan
+- has_fd
+- has_insurance
+- has_investment
+- emp_Business
+- emp_Retired
+- emp_Salaried
+- emp_Self-Employed
+- emp_Student
+- emp_Unemployed
+- channel_App Push
+- channel_Call
+- channel_Email
+- channel_SMS
+- channel_WhatsApp
+- offer_type_Bonus Reward Points
+- offer_type_Cashback
+- offer_type_Fee Waiver
+- offer_type_Interest Rate Discount
+- offer_type_No Offer
+- offer_type_Processing Fee Waiver
+- campaign_segment_Digitally Engaged
+- campaign_segment_High-Value Customers
+- campaign_segment_Investment-Oriented
+- campaign_segment_Loan-Oriented
+- campaign_segment_Regular Banking Customers
+- campaign_segment_Young Professionals
+- campaign_priority_High
+- campaign_priority_Low
+- campaign_priority_Medium
+- contact_time_Afternoon
+- contact_time_Evening
+- contact_time_Morning
+- contact_time_Night
+excluded_features:
+  converted: Supervised target outcome variable (isolated as y).
+  pca_x: Dimensionality reduction coordinate excluded to prevent arbitrary compression.
+  pca_y: Dimensionality reduction coordinate excluded to prevent arbitrary compression.
+  product_id_P001: Redundant product one-hot encoding (dataset is filtered per product
+    model).
+  product_id_P002: Redundant product one-hot encoding.
+  product_id_P003: Redundant product one-hot encoding.
+  product_id_P004: Redundant product one-hot encoding.
+  product_id_P005: Redundant product one-hot encoding.
+  product_id_P006: Redundant product one-hot encoding.
+  product_id_P007: Redundant product one-hot encoding.
+  product_id_P008: Redundant product one-hot encoding.
+  product_id_P009: Redundant product one-hot encoding.
+  product_id_P010: Redundant product one-hot encoding.
+  term_deposit_subscribed: Excluded from P005 (Fixed Deposit) model features to prevent
+    target leakage / redundant label overlap. Retained for other products.
+product_specific_exclusions:
+  P001: []
+  P002: []
+  P003: []
+  P004: []
+  P005:
+  - term_deposit_subscribed
+  P006: []
+  P007: []
+  P008: []
+  P009: []
+  P010: []
+encoded_string_categorical_features:
+- city_Ahmedabad
+- city_Bengaluru
+- city_Chandigarh
+- city_Chennai
+- city_Delhi
+- city_Hyderabad
+- city_Indore
+- city_Jaipur
+- city_Kochi
+- city_Kolkata
+- city_Lucknow
+- city_Mumbai
+- city_Nagpur
+- city_Pune
+- city_Surat
+- occupation_Business Owner
+- occupation_Retired
+- occupation_Salaried - Government
+- occupation_Salaried - Private
+- occupation_Self-Employed
+- occupation_Student
+- occupation_Unemployed
+- cluster_name_High Income
+- cluster_name_High Investment Spend
+- cluster_name_High Recency (higher=less recent)
+- cluster_name_Low Credit Score
+- cluster_name_Low Investment Spend
+- cluster_name_Low Savings Behavior
+- cluster_name_Low Spend Value
+- cluster_name_Low Tenure

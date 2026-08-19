@@ -1,0 +1,9 @@
+customer_id,email,phone,is_demo
+C18859,demo_c18859@example.com,+9198765418859,true
+C25828,demo_c25828@example.com,+9198765425828,true
+C12344,demo_c12344@example.com,+9198765412344,true
+C18659,demo_c18659@example.com,+9198765418659,true
+C1109,demo_c1109@example.com,+919876541109,true
+C13639,demo_c13639@example.com,+9198765413639,true
+C12211,demo_c12211@example.com,+9198765412211,true
+C10872,demo_c10872@example.com,+9198765410872,true

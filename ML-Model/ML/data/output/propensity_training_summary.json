@@ -1,0 +1,129 @@
+{
+  "products": {
+    "P001": {
+      "product_name": "Everyday Credit Card",
+      "campaign_rows": 10530,
+      "unique_customers": 8902,
+      "positive_conversions": 692,
+      "negative_conversions": 9838,
+      "positive_rate_pct": 6.57
+    },
+    "P002": {
+      "product_name": "Premium Rewards Credit Card",
+      "campaign_rows": 9143,
+      "unique_customers": 8058,
+      "positive_conversions": 683,
+      "negative_conversions": 8460,
+      "positive_rate_pct": 7.47
+    },
+    "P003": {
+      "product_name": "Quick Personal Loan",
+      "campaign_rows": 18830,
+      "unique_customers": 15622,
+      "positive_conversions": 1368,
+      "negative_conversions": 17462,
+      "positive_rate_pct": 7.27
+    },
+    "P004": {
+      "product_name": "Dream Home Loan",
+      "campaign_rows": 18134,
+      "unique_customers": 14969,
+      "positive_conversions": 1307,
+      "negative_conversions": 16827,
+      "positive_rate_pct": 7.21
+    },
+    "P005": {
+      "product_name": "Secure Fixed Deposit",
+      "campaign_rows": 13532,
+      "unique_customers": 11685,
+      "positive_conversions": 907,
+      "negative_conversions": 12625,
+      "positive_rate_pct": 6.7
+    },
+    "P006": {
+      "product_name": "Growth Mutual Fund Plan",
+      "campaign_rows": 14124,
+      "unique_customers": 11995,
+      "positive_conversions": 897,
+      "negative_conversions": 13227,
+      "positive_rate_pct": 6.35
+    },
+    "P007": {
+      "product_name": "Family Life Insurance",
+      "campaign_rows": 15998,
+      "unique_customers": 13358,
+      "positive_conversions": 1103,
+      "negative_conversions": 14895,
+      "positive_rate_pct": 6.89
+    },
+    "P008": {
+      "product_name": "Premium Savings Account",
+      "campaign_rows": 14861,
+      "unique_customers": 12786,
+      "positive_conversions": 1104,
+      "negative_conversions": 13757,
+      "positive_rate_pct": 7.43
+    },
+    "P009": {
+      "product_name": "Digital-First Savings Account",
+      "campaign_rows": 15012,
+      "unique_customers": 12953,
+      "positive_conversions": 1098,
+      "negative_conversions": 13914,
+      "positive_rate_pct": 7.31
+    },
+    "P010": {
+      "product_name": "Two-Wheeler / Auto Loan",
+      "campaign_rows": 13561,
+      "unique_customers": 11752,
+      "positive_conversions": 1012,
+      "negative_conversions": 12549,
+      "positive_rate_pct": 7.46
+    }
+  },
+  "rows": {
+    "total_campaign_rows": 143725,
+    "columns": 102
+  },
+  "customers": {
+    "unique_customers_in_training": 49480,
+    "total_customers_in_master": 50000,
+    "cold_start_customers": 520
+  },
+  "target": {
+    "target_column": "converted",
+    "total_positives": 10171,
+    "total_negatives": 133554,
+    "overall_positive_rate_pct": 7.08
+  },
+  "features": {
+    "candidate_feature_count": 86,
+    "numerical_feature_count": 45,
+    "categorical_feature_count": 41,
+    "identifier_count": 2
+  },
+  "excluded_features": {
+    "converted": "Supervised target outcome variable (isolated as y).",
+    "pca_x": "Dimensionality reduction coordinate excluded to prevent arbitrary compression.",
+    "pca_y": "Dimensionality reduction coordinate excluded to prevent arbitrary compression.",
+    "product_id_P001": "Redundant product one-hot encoding (dataset is filtered per product model).",
+    "product_id_P002": "Redundant product one-hot encoding.",
+    "product_id_P003": "Redundant product one-hot encoding.",
+    "product_id_P004": "Redundant product one-hot encoding.",
+    "product_id_P005": "Redundant product one-hot encoding.",
+    "product_id_P006": "Redundant product one-hot encoding.",
+    "product_id_P007": "Redundant product one-hot encoding.",
+    "product_id_P008": "Redundant product one-hot encoding.",
+    "product_id_P009": "Redundant product one-hot encoding.",
+    "product_id_P010": "Redundant product one-hot encoding.",
+    "term_deposit_subscribed": "Excluded from P005 (Fixed Deposit) model features to prevent target leakage / redundant label overlap. Retained for other products."
+  },
+  "leakage": {
+    "term_deposit_subscribed_decision": "EXCLUDED for P005 (Fixed Deposit), RETAINED for other products.",
+    "post_campaign_status_fields": "None detected in dataset."
+  },
+  "warnings": [
+    "Point-in-time limitation: Customer behavioral and financial features reflect static baseline snapshot.",
+    "Duplicate customer-product interactions exist (19,222 pairs with >1 contact); event-level granularity preserved for training."
+  ]
+}

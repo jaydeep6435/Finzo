@@ -1,0 +1,10 @@
+# Engineering defaults for the deterministic downstream Channel Engine.
+# These are minimum historical campaign counts per supported channel, not ML thresholds.
+allowed_channels:
+  - SMS
+  - Email
+minimum_campaigns:
+  product_segment: 30
+  product: 100
+  overall: 1000
+default_channel: Email
